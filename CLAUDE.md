@@ -9,6 +9,10 @@
 ## Philosophy and vision (agreed with Ravi, December 29, 2026)
 **Promise:** Follow, and find your voice in the conversations that matter.
 
+**Central idea:** People want what is in good books but often don't have the patience to read them. Replace a minute of doom scrolling with one idea from a book that they can use the same day.
+
+**Niche:** Speaking up when you freeze: people who go blank, stay quiet, or think of the right words an hour later. Later seasons grow from there.
+
 **Vision:** People who stay quiet, freeze or say the wrong thing become confident communicators, and then better leaders, one everyday conversation at a time: with friends, family, a partner, a group or a boss. Not only at work.
 
 1. You become it by practicing. Every video ends with one thing to try this week.
@@ -17,15 +21,23 @@
 4. Be honest. A skill improves the odds. It doesn't guarantee that people will agree.
 5. Plain words. A viewer should be able to repeat the idea to a friend.
 
-Do not copy or summarize a book, course or another page. Do not use the name or material of any speaking organization.
+Do not use the name or material of any speaking organization, and do not copy a course or another page.
+
+## Borrowing from books
+This does not change the rule in `AGENTS.md` against retelling a book.
+- Borrow one idea per episode, and at most three from one book in a season.
+- Show "An idea from" with the title and author on screen.
+- Use our own story, words and example. No quotes, chapter order or cover art.
+- Check the idea in the book itself before writing the script.
+- Each episode stands alone, with no fake cliffhanger.
 
 ## What Ravi asked for
 - A strong hook. The first version opened too calmly and was rejected.
 - Very plain English. He rejected a line that skipped a step in the reasoning, and a door metaphor that was used before it was explained.
 - Send the script in chat and wait for approval before drawing.
 
-## Next episodes
-Not chosen yet. Choose topics that fit the vision, and get Ravi's approval first.
+## Seasons (proposed, not yet approved)
+Six episodes each: 1. Stop freezing, 2. Connect, 3. Hard conversations, 4. Persuade, 5. Lead. The plan is at https://claude.ai/artifact/Q6e24KBELCSha81xeY35yo. Every script still needs Ravi's approval.
 
 ## Working notes
 - Run `make.py` from the activated `.venv`.
