@@ -1,0 +1,30 @@
+{
+  "title": "Second Door, episode 2: The meeting before the meeting",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lang": "en-us",
+  "lines": [
+    {"scene": 0, "id": 1, "text": "Your idea was dead before the meeting started.", "pause": 0.3},
+    {"scene": 0, "id": 2, "text": "Your boss had already decided on a no.", "pause": 0.65},
+    {"scene": 1, "id": 3, "text": "He spent two weeks on this plan.", "pause": 0.3},
+    {"scene": 1, "id": 4, "text": "He shows it to the team.", "pause": 0.35},
+    {"scene": 1, "id": 5, "text": "His boss says no.", "pause": 0.65},
+    {"scene": 2, "id": 6, "text": "Why?", "pause": 0.4},
+    {"scene": 2, "id": 7, "text": "Yesterday, a coworker told the boss the plan costs too much.", "pause": 0.3},
+    {"scene": 2, "id": 8, "text": "He wasn't there to answer.", "pause": 0.7},
+    {"scene": 3, "id": 9, "text": "So the boss walked in with a no.", "pause": 0.35},
+    {"scene": 3, "id": 10, "text": "It's hard to change your mind with everyone watching.", "pause": 0.75},
+    {"scene": 4, "id": 11, "text": "So talk to each person before the meeting.", "pause": 0.4},
+    {"scene": 4, "id": 12, "text": "Alone, they'll tell you what worries them.", "pause": 0.3},
+    {"scene": 4, "id": 13, "text": "And there's still time to fix it.", "pause": 0.75},
+    {"scene": 5, "id": 14, "text": "One. Find out who decides, and who they listen to.", "pause": 0.6},
+    {"scene": 5, "id": 15, "text": "Two. Ask each of them, what worries you?", "pause": 0.6},
+    {"scene": 5, "id": 16, "text": "Three. Fix what you can, and show them.", "pause": 0.8},
+    {"scene": 6, "id": 17, "text": "This isn't a trick.", "pause": 0.35},
+    {"scene": 6, "id": 18, "text": "They get time to think. Your plan gets better.", "pause": 0.75},
+    {"scene": 7, "id": 19, "text": "Next time, he talked to them first.", "pause": 0.3},
+    {"scene": 7, "id": 20, "text": "They said it cost too much, so he cut the cost.", "pause": 0.35},
+    {"scene": 7, "id": 21, "text": "In the meeting, he got a yes.", "pause": 1.5},
+    {"scene": 7, "id": 22, "text": "So. Who should you talk to before your next meeting?", "pause": 2.3}
+  ]
+}
