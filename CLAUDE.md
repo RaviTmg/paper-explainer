@@ -44,6 +44,8 @@ This does not change the rule in `AGENTS.md` against retelling a book.
 - Subtle, varied sound effects through the whole video. No scratchy paper sound at scene changes.
 - No pull request for every script. Scripts go in chat only. Do not open a new pull request for each episode.
 
+- Characters are adults in their early twenties, never childlike: adult proportions, small eyes, no cute faces on objects. The lead is Jake, 22, in a yellow hoodie: hood up when he freezes, down when he speaks up. His friends are Hana, Zoe and Marcus. The unsaid words are crumpled paper that opens into a speech bubble. Only Jake wears yellow. Drawn by `engine/cast.js`, approved December 29, 2026.
+
 ## Seasons (approved by Ravi, December 29, 2026)
 One book and six episodes each:
 1. Stop freezing: Think Faster, Talk Smarter (Matt Abrahams)

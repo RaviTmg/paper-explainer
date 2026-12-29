@@ -20,6 +20,9 @@ This project makes 60-75 second vertical videos (1080x1920, 30 fps) in a layered
 - Paper: `cut` rectangle, `torn` torn sheet, `poly`, `blob`, `limb` thick line, `label(text,x,y,size,paper,ink,scale,angle,seed)`.
 - Scenery: `bg`, `room`, `rays`, `door(x,y,w,h,color,open)`, `bubble`, `cam`.
 - `man(x,y,scale,{id,shirt,skin,hair,bun,tie,mood,slump,brow,talk,walk,flip,hl,hr,er})`: x,y is at the feet; mood -1 sad to 1 happy; hl and hr are hand positions.
+- The cast (`engine/cast.js`): `CAST.jake`, `CAST.hana`, `CAST.zoe`, `CAST.marcus`, each `(x,y,scale,{mood,look,freeze,talk,walk,flip,hl,el,hr,er,rfront,hold})`. About 870 tall at scale 1, x,y at the feet. `freeze` 0 to 1 is the frozen pose; `look` is [x,y] from -1 to 1; `el`/`er` are elbows; `rfront` draws the right arm in front; `hold: CAST.glass` puts a glass in the right hand. Jake also has `hood` (0 down, 1 up), which follows `freeze`.
+- `CAST.paper(x,y,scale,k,[words],angle)`: the words someone almost said. k 0 is a crumpled ball, 1 an open speech bubble. It has no face.
+- `man(...)` is the old character, only for "Leverage at work". New episodes use the cast.
 - `K` holds the colors. `at(x,y,scale,angle,fn)` moves, scales and rotates a drawing.
 
 ## Script
