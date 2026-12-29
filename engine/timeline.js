@@ -42,7 +42,48 @@ L.forEach((l) => {
     );
   });
 });
+// Big captions: an episode turns them on with const HOT = { word: color } in scenes.js (words in lower case, as written).
+const big = [];
+if (typeof HOT !== "undefined")
+  L.forEach((l) => {
+    const w = l.x.split(" ");
+    let b = [];
+    w.forEach((x, i) => {
+      b.push({ x: x.toUpperCase(), col: HOT[x.toLowerCase()] || K.wh, a: l.w && l.w.length == w.length ? l.w[i] : lerp(l.a, l.b, i / w.length) });
+      const len = b.map((q) => q.x).join(" ").length;
+      if (i == w.length - 1 || /[.,?]$/.test(x) || len + 1 + w[i + 1].length > 14) {
+        if (big.length) big[big.length - 1].b = Math.min(big[big.length - 1].b, b[0].a - 0.04);
+        big.push({ w: b, a: b[0].a, b: l.b + 0.3 });
+        b = [];
+      }
+    });
+  });
+function bigCap(t) {
+  const k = big.find((q) => t >= q.a - 0.04 && t < q.b);
+  if (!k) return;
+  const z = 132,
+    gap = 34,
+    ws = k.w.map((q) => tw(q.x, z)),
+    w = ws.reduce((a, b) => a + b) + gap * (ws.length - 1),
+    fit = Math.min(1, 920 / w);
+  at(540, 1420, fit * lerp(0.82, 1, back(p(t, k.a - 0.04, 0.16))), 0, () => {
+    const each = (f) => k.w.reduce((x, q, i) => (f(q, x), x + ws[i] + gap), -w / 2);
+    each((q, x) => {
+      g.font = `800 ${z}px B`;
+      g.textAlign = "left";
+      g.textBaseline = "middle";
+      g.lineJoin = "round";
+      g.lineWidth = 30;
+      g.strokeStyle = "#120E1E";
+      sh(10);
+      g.strokeText(q.x, x, 0);
+      ns();
+    });
+    each((q, x) => txt(q.x, x, 0, z, q.col, "left"));
+  });
+}
 function cap(t) {
+  if (big.length) return bigCap(t);
   const k = caps.find(
     (q, i) => t >= q.a - 0.04 && t < (caps[i + 1] && caps[i + 1].a - q.b < 0.35 ? caps[i + 1].a - 0.04 : q.b + 0.1),
   );

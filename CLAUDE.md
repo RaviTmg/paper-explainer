@@ -45,6 +45,7 @@ This does not change the rule in `AGENTS.md` against retelling a book.
 - No pull request for every script. Scripts go in chat only. Do not open a new pull request for each episode.
 
 - Characters are adults in their early twenties, never childlike: adult proportions, small eyes, no cute faces on objects. The lead is Jake, 22, in a yellow hoodie: hood up when he freezes, down when he speaks up. His friends are Hana, Zoe and Marcus. The unsaid words are crumpled paper that opens into a speech bubble. Only Jake wears yellow. Drawn by `engine/cast.js`, approved December 29, 2026.
+- Look (chosen by Ravi, December 29, 2026): dark room with one warm spotlight while Jake is frozen, bright color once he relaxes and speaks. Close-ups, and big captions with strong words in yellow or red. The Fourth Move inspired it; never copy its characters, "Law X of 48" or layouts.
 
 ## Seasons (approved by Ravi, December 29, 2026)
 One book and six episodes each:
