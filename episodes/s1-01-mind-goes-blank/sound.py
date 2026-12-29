@@ -12,7 +12,7 @@ def score(m):
     turn = A(17) - 0.2  # her friends were just talking
     m.groove(
         end=B(32) + 0.3,
-        calm=lambda t: A(6) - 0.3 < t < A(11) - 0.3 or A(14) - 0.3 < t < turn,
+        calm=lambda t: A(6) - 0.3 < t < A(12) - 0.3 or A(14) - 0.3 < t < turn,
         bright=lambda t: t > turn,
     )
 
