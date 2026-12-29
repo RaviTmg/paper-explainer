@@ -68,6 +68,69 @@ def popn():
     return np.sin(2 * np.pi * (380 * t + 1500 * t * t)) * np.exp(-t * 38)
 
 
+# Soft effects. Each has its own character, so a video does not repeat one sound.
+def tone(hz, d, k, over=()):
+    """A struck note. over: (frequency ratio, level, decay) of extra partials."""
+    t = np.arange(int(d * sr)) / sr
+    x = np.sin(2 * np.pi * hz * t) * np.exp(-t * k)
+    for r, g, q in over:
+        x += g * np.sin(2 * np.pi * hz * r * t) * np.exp(-t * q)
+    return x * np.minimum(1, t * 400) * np.minimum(1, (d - t) * 100)
+
+
+def slide(hz, to, d):
+    """A soft note that glides from one pitch to another."""
+    t = np.arange(int(d * sr)) / sr
+    ph = np.cumsum(hz * (to / hz) ** (t / d)) / sr
+    return np.sin(2 * np.pi * ph) * np.sin(np.pi * np.minimum(1, t / d + 0.08)) ** 1.5
+
+
+def whoosh(d=0.6, lo=250, hi=700):
+    """Quiet moving air, for a scene change. Dark on purpose: no scratch."""
+    n = int(d * sr)
+    fr = np.maximum(np.fft.rfftfreq(n, 1 / sr), 1)
+    spec = np.fft.rfft(rg.standard_normal(n))
+    band = lambda c: np.fft.irfft(spec * np.exp(-((np.log2(fr / c) / 0.7) ** 2)), n)
+    u = np.linspace(0, 1, n)
+    a, b = band(lo), band(hi)
+    x = a / np.abs(a).max() * (1 - u) + b / np.abs(b).max() * u
+    return x * np.sin(np.pi * u) ** 2
+
+
+def blip(m=72):
+    """A speech bubble opening."""
+    return slide(f(m) * 0.8, f(m), 0.09)
+
+
+def mallet(m):
+    """A wooden bar, for a step or a count."""
+    return tone(f(m), 0.5, 11, [(4, 0.25, 40)])
+
+
+def bell(m):
+    """A small bell, for a good idea."""
+    return tone(f(m), 1.2, 4.5, [(2.76, 0.22, 9), (5.4, 0.08, 16)])
+
+
+def tick(m=96):
+    """A clock or a small click."""
+    return tone(f(m), 0.05, 120, [(2.3, 0.4, 160)])
+
+
+def knock(a=1):
+    """A dull knock, for a no or a stamp."""
+    return a * tone(150, 0.25, 26, [(1.9, 0.45, 45), (3.7, 0.15, 90)])
+
+
+def heart():
+    """One heartbeat."""
+    x = np.zeros(int(0.5 * sr))
+    for at, g in ((0, 1), (0.2, 0.7)):
+        b = tone(62, 0.25, 16, [(2, 0.5, 20), (3, 0.25, 26)])  # the upper partials are what a phone can play
+        x[int(at * sr) : int(at * sr) + len(b)] += g * b
+    return x
+
+
 class Mix:
     """Music bus M, effects bus F, and the timing of every spoken line."""
 
