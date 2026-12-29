@@ -6,7 +6,7 @@ from synth import *
 def score(m):
     A, B = m.A, m.B
     blank = A(2) + 0.62
-    um = A(10) + 0.75
+    um = A(10) + 1.05
     turn = A(17) - 0.2  # her friends were just talking
     m.groove(
         end=B(32) + 0.3,
@@ -45,7 +45,7 @@ def score(m):
         A(17),
         A(17) + 0.5,
         A(17) + 1.0,
-        A(18) + 0.7,
+        A(18) + 1.0,
         A(19) + 0.3,
         A(20) + 0.05,
         A(21) + 0.3,
@@ -57,9 +57,9 @@ def score(m):
         A(28) + 0.05,
         A(29) + 0.15,
         A(30) + 0.05,
-        A(30) + 0.75,
-        A(30) + 1.7,
+        A(30) + 1.0,
+        A(30) + 2.1,
         A(31) + 0.2,
-        A(32) + 0.45,
+        A(32) + 0.95,
     ):
         m.fx(popn(), x, 0.22)

@@ -147,7 +147,7 @@ const S = [
   },
   (t) => {
     // inside her head: every idea gets a no
-    const um = A(10) + 0.75,
+    const um = A(10) + 1.05,
       cloud = pop(t, A(6) - 0.15) * (1 - ei(p(t, um - 0.3, 0.25)));
     bg("#2A3160");
     rays(540, 560, "rgba(255,255,255,.05)", 16, 1700, t * 0.06);
@@ -282,7 +282,7 @@ const S = [
         txt(i, 0, 5, 88, a || i < on ? K.wh : K.ink);
       });
     });
-    label("Plain answer", 540, 520, 124, K.mus, K.ink, pop(t, A(18) + 0.7) * out(0), -0.03, 9);
+    label("Plain answer", 540, 520, 124, K.mus, K.ink, pop(t, A(18) + 1.0) * out(0), -0.03, 9);
     ["Say the simple thing", "Give one reason", "Ask them back"].forEach((w, i) => {
       label(w, 540, 470, i ? 98 : 84, K.ink, K.cream, pop(t, n[i] + 0.3) * out(i + 1), [-0.02, 0.02, -0.02][i], i + 4);
     });
@@ -337,9 +337,9 @@ const S = [
         g.fillStyle = K.red;
         g.fillRect(-321, -346, 642, 150);
         txt("This week", 0, -268, 104, K.wh);
-        at(0, -85, pop(t, A(30) + 0.75), 0, () => txt("Say one", 0, 0, 98, K.ink));
-        at(0, 20, pop(t, A(30) + 0.95), 0, () => txt("plain answer", 0, 0, 88, K.ink));
-        at(0, 195, pop(t, A(30) + 1.7), -0.03, () => {
+        at(0, -85, pop(t, A(30) + 1.0), 0, () => txt("Say one", 0, 0, 98, K.ink));
+        at(0, 20, pop(t, A(30) + 1.2), 0, () => txt("plain answer", 0, 0, 88, K.ink));
+        at(0, 195, pop(t, A(30) + 2.1), -0.03, () => {
           cut(-285, -95, 570, 190, K.mus, 8, 6, 6);
           txt("before you", 0, -40, 78, K.ink);
           txt("judge it", 0, 44, 78, K.ink);
@@ -350,7 +350,7 @@ const S = [
       torn(-20, lerp(2000, -60, e), 1120, 2100, K.red, 5);
       if (e > 0.9) {
         const a = A(31) + 0.2,
-          q = pop(t, A(32) + 0.45);
+          q = pop(t, A(32) + 0.95);
         label("Find your voice", 540, 330, 112, K.mus, K.ink, pop(t, a), -0.025, 7);
         man(540, 1310, 0.9, { ...maya, mood: 1.1, talk: t > A(31) && t < Z(31), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
         say(["What did you", "almost say?"], 540, 565, 740, 220, 90, q, 1);

@@ -68,8 +68,13 @@ def join(ep):
     n = 1 + max(l["s"] for l in json.loads((out / "timing.json").read_text(encoding="utf8"))["lines"])
     (out / "list.txt").write_text("".join(f"file 'scene{i:02d}.mp4'\n" for i in range(n)))
     final = out / f"{ep}.mp4"
+    # One gain for the whole video. Plain loudnorm turns quiet lines up and flattens the delivery.
+    log = subprocess.run([shutil.which("ffmpeg") or "ffmpeg", "-hide_banner", "-i", str(out / "mix.wav"), "-af",
+        "loudnorm=print_format=json", "-f", "null", "-"], capture_output=True, text=True, check=True).stderr  # fmt: skip
+    gain = -15 - float(json.loads(log[log.rindex("{") : log.rindex("}") + 1])["input_i"])
     run("ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-i", out / "list.txt", "-i", out / "mix.wav",
-        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-15:TP=-1.5:LRA=9", "-ar", "48000",
+        "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+        "-af", f"volume={gain:.2f}dB,aresample=192000,alimiter=limit=0.84:level=0,aresample=48000", "-ar", "48000",
         "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", final)  # fmt: skip
     print("Done:", final)
 
