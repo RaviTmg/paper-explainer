@@ -113,14 +113,14 @@ const S = [
       cross(640, 170, p(t, lerp(A(1), Z(1), 0.32), 0.35), 34);
     });
     [
-      ["Maybe...", 300, 325, -0.05],
-      ["I think...", 755, 345, 0.05],
-      ["What if...", 540, 530, -0.02],
+      ["Maybe...", 295, 305, -0.05],
+      ["I think...", 735, 325, 0.05],
+      ["What if...", 500, 505, -0.02],
     ].forEach(([w, x, y, r], i) =>
       at(x, y, pop(t, go + 0.1 + i * 0.14), r + wob(i + 4), () => {
         cut(-215, -85, 430, 170, K.wh, 16, i + 3, 7);
         txt(w, 0, 6, 92, K.ink);
-        at(125, 52, 0.85 * pop(t, hit(i), 0.22), -0.16, () => {
+        at(150, 78, 0.75 * pop(t, hit(i), 0.22), -0.16, () => {
           cut(-120, -72, 240, 144, K.ink, 14, i + 5, 6);
           txt("NO", 0, 6, 128, K.wh);
         });
@@ -269,7 +269,7 @@ const S = [
       nice = pop(t, Z(22) - 0.1) * out(2),
       asked = eo(p(t, A(24) + 0.35, 0.35)),
       up = (a) => (asked > 0 ? { hr: [lerp(112, 135, asked), lerp(-230, -540 + 14 * Math.sin(t * 7 + a), asked)], er: [140, -400] } : {});
-    room(K.sky, K.teal);
+    room("#E8CFA0", K.teal);
     man(490, 1340, 0.85, { ...ben, mood: lerp(0.2, 1, heard), ...up(0) });
     man(700, 1320, 0.83, { ...lena, mood: lerp(0.2, 1.2, heard), talk: nice > 0.5 && t < Z(22) + 0.5 });
     man(905, 1345, 0.85, { ...omar, flip: 1, mood: lerp(0.2, 1, heard), ...up(2) });
@@ -296,7 +296,7 @@ const S = [
     bubble(275, 680, 400, 220, K.wh, k, 1, 3);
     at(275, 680, k, wob(3), () => mountains(330, 170));
     say(["It's quiet", "there"], 330, 680, 530, 220, 92, pop(t, A(22) + 0.05) * out(2), 1);
-    say(["Nice!"], 745, 730, 270, 130, 84, nice, 1, K.mus);
+    say(["Nice!"], 745, 688, 270, 130, 84, nice, 1, K.mus);
     say(["What do", "you think?"], 340, 680, 550, 220, 92, pop(t, A(24) + 0.05), 1);
   },
   (t) => {
@@ -362,7 +362,7 @@ const S = [
           press = t > tap ? 1 - 0.1 * Math.sin(Math.PI * p(t, tap, 0.3)) : 1;
         label("Follow", 540, 325, 150, t > tap + 0.15 ? K.teal : K.mus, t > tap + 0.15 ? K.wh : K.ink, pop(t, a) * press, -0.025, 7);
         label("and find your voice", 540, 482, 80, K.ink, K.cream, pop(t, a + 0.2), 0.012, 5);
-        man(540, 1310, 0.84, { ...maya, mood: 1.1, talk: t > A(32) && t < Z(32), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
+        man(540, 1310, 0.78, { ...maya, mood: 1.1, talk: t > A(32) && t < Z(32), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
         say(["What did you", "almost say?"], 540, 672, 740, 205, 90, q, 1);
         at(540, 1375, pop(t, a + 0.5), 0, () => txt("Season 1: Stop freezing, 1 of 6", 0, 0, 56, K.cream));
       }

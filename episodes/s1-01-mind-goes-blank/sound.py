@@ -36,13 +36,12 @@ def score(m):
     m.fx(whoosh(0.9, 200, 420), A(4) - 0.1, 0.07)  # the camera moves back
     m.fx(blip(70), A(5, 1), 0.12, -0.3)
     m.fx(heart(), B(5) - 0.85, 0.2)
-    m.fx(heart(), B(5), 0.24)
+    m.fx(heart(), B(5), 0.19)
     # 2 two ideas, two times no
     run((76, 81), A(6, 1), 0.1, 0.06)
     run((74, 79), A(8) + 0.1, 0.1, 0.06)
     for i, low in ((7, 0), (9, 2)):
-        run((58 - low, 53 - low), A(i) + 0.12, 0.17, 0.15, mallet)  # two falling notes: nope
-        m.fx(knock(), A(i, 1) + 0.03, 0.16)
+        run((58 - low, 53 - low), A(i, 1) - 0.14, 0.17, 0.14, mallet)  # two falling notes: nope
         m.fx(slide(420, 170, 0.4), B(i), 0.05, -0.3 if i == 7 else 0.3)  # it falls
     m.fx(slide(330, 262, 0.28), um, 0.08)
     # 3 the answers come back, and get their no
@@ -56,7 +55,7 @@ def score(m):
     for i in range(n):
         m.fx(tick(94 if i % 2 else 98), A(15) + 0.15 + i * 0.5, 0.09, (-0.4, 0.4)[i % 2])
     run((60, 55), A(16) + 0.45, 0.2, 0.2, mallet)
-    run((67, 74), A(17), 0.16, 0.12, pluck)
+    run((67, 74), A(17), 0.16, 0.07, pluck)
     # 5 three steps climb
     m.fx(pluck(65), A(18, 1) + 0.1, 0.14)
     for i in range(3):
@@ -64,7 +63,7 @@ def score(m):
     for i, n in ((19, 65), (21, 69), (23, 72)):
         run((n, n + 12), A(i) + 0.05, 0.07, 0.17, mallet)
     run((76, 81), A(20) + 0.05, 0.1, 0.05)
-    m.fx(blip(69), A(22) + 0.05, 0.1)
+    m.fx(blip(69), A(22) + 0.05, 0.07)
     m.fx(blip(72), B(22) - 0.1, 0.11, 0.3)
     m.fx(blip(76), A(24) + 0.05, 0.11)
     # 6 everybody talks
@@ -79,7 +78,7 @@ def score(m):
     m.fx(tick(88), A(30) + 0.05, 0.08)
     run((69, 72), A(30, 1) - 0.3, 0.25, 0.12, mallet)
     m.fx(knock(0.7), A(30, 1) + 1.0, 0.2)
-    run((72, 77, 81), A(32) + 0.1, 0.1, 0.07)
-    m.fx(blip(74), A(32, 1) + 0.05, 0.12)
+    run((72, 77, 81), A(32) + 0.1, 0.1, 0.05)
+    m.fx(blip(74), A(32, 1) + 0.05, 0.08)
     m.fx(tick(92), B(32) + 0.15, 0.1)
     m.fx(bell(84), B(32) + 0.3, 0.06)
