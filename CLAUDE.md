@@ -3,13 +3,13 @@
 # Project status
 
 - Owner: Ravi. The series is **Second Door**: see the philosophy and vision below. Voice: `am_michael`, speed 0.95.
-- Season 1, episode 1, "Why your mind goes blank", is in `episodes/s1-01-mind-goes-blank`. A first version is built (64.9 seconds). Ravi then asked for a rewritten script, so do not post or redraw it until he approves the new one.
+- Season 1, episode 1, "Why your mind goes blank", is in `episodes/s1-01-mind-goes-blank`. Ravi approved the rewritten script (Maya says no to her own ideas) and it is checked against chapter 2 of the book. The three steps are our own words, not the author's. Do not post the video until he has watched it.
 - "Leverage at work", made before the seasons, is finished in `episodes/01-second-door`. Lesson: have another option before you ask.
 - The full build works on Linux and on Ravi's Mac. The Mac build of "Leverage at work" is complete: 62.7 seconds, 1080x1920, with sound.
 
 ## Read first in every thread
 - The plan: https://claude.ai/artifact/Q6e24KBELCSha81xeY35yo (tabs: Philosophy, Seasons). Read it with the Claude Docs tools.
-- Season 1 source from Ravi: `/mnt/project-files/books/think-faster-talk-smarter.pdf`, with the same text in `.txt` beside it. It is a 142-page summary by Bookey, not the book by Matt Abrahams. Use it to find and check ideas, never copy its wording, and do not say an idea was checked in the book itself. Do not commit it to git.
+- Season 1 source from Ravi: `/mnt/project-files/books/think-faster-talk-smarter-full-book.pdf`, with the same text in `.txt` beside it. It is the full book by Matt Abrahams. Use it to find and check ideas, never copy its wording. Do not commit it to git. The older `think-faster-talk-smarter.pdf` is only a summary by Bookey; do not use it.
 - Chapters for season 1: episode 1 uses chapter 2, episode 2 chapter 1, episode 3 chapter 5, episode 4 chapters 3 and 10, episode 5 chapter 4, episode 6 chapter 6.
 
 ## Philosophy and vision (agreed with Ravi, December 29, 2026)

@@ -6,54 +6,60 @@ from synth import *
 def score(m):
     A, B = m.A, m.B
     blank = A(2) + 0.62
-    turn = A(13) - 0.2  # her friends only wanted to know what she thinks
+    um = A(10) + 0.75
+    turn = A(17) - 0.2  # her friends were just talking
     m.groove(
-        end=B(24) + 0.3,
-        calm=lambda t: blank < t < A(3) - 0.3 or A(5) + 0.4 < t < A(7) - 0.2 or A(9) - 0.3 < t < turn,
+        end=B(32) + 0.3,
+        calm=lambda t: blank < t < A(4) - 0.1 or A(6) - 0.3 < t < A(11) - 0.3 or A(14) - 0.3 < t < turn,
         bright=lambda t: t > turn,
     )
-    for i in (3, 6, 9, 12, 14, 18, 22):
+    for i in (3, 6, 11, 14, 18, 25, 30):
         m.fx(swish(), m.before(i) - 0.28, 0.28)
-    m.fx(swish(), A(23) - 0.4, 0.25)
+    m.fx(swish(), A(31) - 0.4, 0.25)
     m.fx(thud(1.4), blank, 1)
-    m.fx(thud(), A(5) + 0.5, 0.5)
-    m.fx(thud(1.2), A(9) + 0.1, 0.7)
-    m.fx(noise(0.3, 3000, 12000, 14), A(9) + 0.1, 0.2)  # ice
-    m.fx(swish(0.5), B(11) - 0.75, 0.35)
+    m.fx(thud(), B(5) - 0.3, 0.5)  # everyone looks at her
+    for i in (7, 9):
+        for j in range(2):
+            m.fx(swish(0.2), A(i) + 0.1 + j * 0.17, 0.35)  # cross
+        m.fx(thud(0.8), A(i) + 0.45, 0.45)
+        m.fx(swish(0.4), B(i) - 0.1, 0.25)  # thrown away
+    m.fx(swish(0.4), A(12) - 0.1, 0.3)
     for i in range(2):
-        m.fx(swish(0.2), A(12) + 1.25 + i * 0.17, 0.4)
-    m.fx(thud(), A(-2) + 0.1, 0.6)
-    m.fx(thud(), A(21) + 0.8, 0.55)
-    m.fx(thud(0.8), A(8) + 0.15, 0.4)
-    for i in (15, 18):
-        m.fx(swish(1.4), A(i) + (0.3 if i == 15 else 1.0), 0.12)  # breath
-    for i in range(4):
-        m.fx(popn(), A(10) + 0.25 + i * 0.36, 0.2)
-        m.fx(popn(), A(22) + 0.3 + i * 0.16, 0.18)
+        m.fx(thud(), A(13) + 0.4 + i * 0.45, 0.7)  # NO, NO
+        m.fx(swish(0.2), A(16) + 0.45 + i * 0.2, 0.4)
+    m.fx(thud(1.2), A(14) + 0.05, 0.7)
+    m.fx(thud(), A(29) + 0.8, 0.55)
     for i in range(3):
-        m.fx(popn(), A(14) + 0.75 + i * 0.2, 0.2)
+        m.fx(popn(), A(18) + 1.1 + i * 0.2, 0.2)
+        m.fx(popn(), A(26) + 0.05 + i * 0.28, 0.2)
     for x in (
-        A(3) + 0.15,
-        A(4) + 0.3,
-        A(6) + 0.65,
-        A(7) + 0.05,
-        A(7) + 1.35,
-        A(8) + 0.75,
-        A(11) + 0.35,
-        A(11) + 1.25,
-        A(13) + 0.15,
-        A(13) + 1.1,
-        A(15) + 0.3,
-        A(25) + 0.15,
-        A(16) + 0.3,
-        A(26) + 0.05,
-        A(17) + 0.3,
-        A(27) + 0.05,
-        A(18) + 0.1,
-        A(19) + 0.1,
-        A(-1) + 0.05,
-        A(20) + 0.2,
-        A(23) + 0.2,
-        A(24) + 0.45,
+        A(3) + 0.1,
+        A(4) + 0.05,
+        A(5) + 0.75,
+        A(6) + 0.75,
+        A(8) + 0.1,
+        um,
+        A(11) + 0.05,
+        A(12) + 0.15,
+        A(15) + 0.1,
+        A(17),
+        A(17) + 0.5,
+        A(17) + 1.0,
+        A(18) + 0.7,
+        A(19) + 0.3,
+        A(20) + 0.05,
+        A(21) + 0.3,
+        A(22) + 0.05,
+        A(23) + 0.3,
+        A(24) + 0.05,
+        A(25) + 0.35,
+        A(27) + 0.35,
+        A(28) + 0.05,
+        A(29) + 0.15,
+        A(30) + 0.05,
+        A(30) + 0.75,
+        A(30) + 1.7,
+        A(31) + 0.2,
+        A(32) + 0.45,
     ):
         m.fx(popn(), x, 0.22)
