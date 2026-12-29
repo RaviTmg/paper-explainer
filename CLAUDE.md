@@ -25,7 +25,7 @@ Do not use the name or material of any speaking organization, and do not copy a 
 
 ## Borrowing from books
 This does not change the rule in `AGENTS.md` against retelling a book.
-- Borrow one idea per episode, and at most three from one book in a season.
+- One book per season. Borrow one idea per episode and at most six from the book, so a season never becomes a summary of it.
 - Show "An idea from" with the title and author on screen.
 - Use our own story, words and example. No quotes, chapter order or cover art.
 - Check the idea in the book itself before writing the script.
@@ -37,7 +37,14 @@ This does not change the rule in `AGENTS.md` against retelling a book.
 - Send the script in chat and wait for approval before drawing.
 
 ## Seasons (proposed, not yet approved)
-Six episodes each: 1. Stop freezing, 2. Connect, 3. Hard conversations, 4. Persuade, 5. Lead. The plan is at https://claude.ai/artifact/Q6e24KBELCSha81xeY35yo. Every script still needs Ravi's approval.
+One book and six episodes each:
+1. Stop freezing: Think Faster, Talk Smarter (Matt Abrahams)
+2. Connect: How to Win Friends and Influence People (Dale Carnegie)
+3. Hard conversations: The Next Conversation (Jefferson Fisher)
+4. Persuade: Influence (Robert Cialdini)
+5. Lead: Radical Candor (Kim Scott)
+
+The plan is at https://claude.ai/artifact/Q6e24KBELCSha81xeY35yo. Every script still needs Ravi's approval.
 
 ## Working notes
 - Run `make.py` from the activated `.venv`.
