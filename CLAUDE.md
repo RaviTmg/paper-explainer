@@ -9,7 +9,7 @@
 
 ## Read first in every thread
 - The plan: https://claude.ai/artifact/Q6e24KBELCSha81xeY35yo (tabs: Philosophy, Seasons). Read it with the Claude Docs tools.
-- Season 1 source from Ravi: `/mnt/project-files/books/think-faster-talk-smarter-summary.pdf`, with the same text in `.txt` beside it. It is a 142-page summary by Bookey, not the book by Matt Abrahams. Use it to find and check ideas, never copy its wording, and do not say an idea was checked in the book itself. Do not commit it to git.
+- Season 1 source from Ravi: `/mnt/project-files/books/think-faster-talk-smarter.pdf`, with the same text in `.txt` beside it. It is a 142-page summary by Bookey, not the book by Matt Abrahams. Use it to find and check ideas, never copy its wording, and do not say an idea was checked in the book itself. Do not commit it to git.
 - Chapters for season 1: episode 1 uses chapter 2, episode 2 chapter 1, episode 3 chapter 5, episode 4 chapters 3 and 10, episode 5 chapter 4, episode 6 chapter 6.
 
 ## Philosophy and vision (agreed with Ravi, December 29, 2026)
