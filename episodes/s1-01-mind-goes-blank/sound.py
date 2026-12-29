@@ -17,7 +17,7 @@ def score(m):
         m.fx(swish(), m.before(i) - 0.28, 0.28)
     m.fx(swish(), A(31) - 0.4, 0.25)
     m.fx(thud(1.4), blank, 1)
-    m.fx(thud(), B(5) - 0.3, 0.5)  # everyone looks at her
+    m.fx(thud(), B(5) - 0.9, 0.5)  # everyone looks at her
     for i in (7, 9):
         for j in range(2):
             m.fx(swish(0.2), A(i) + 0.1 + j * 0.17, 0.35)  # cross

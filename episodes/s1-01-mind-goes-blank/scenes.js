@@ -2,7 +2,7 @@
 const WIPES = [K.red, K.mus, K.ink, K.mus, K.ink, K.mus, K.pink, K.mus]; // color of the paper sheet before each scene
 const maya = { id: 2, shirt: K.mus, skin: "#A8623E", bun: 1 };
 const ben = { id: 1, shirt: K.sky, skin: "#D98E63", hair: K.br };
-const lena = { id: 5, shirt: K.pink, skin: "#E8B088", hair: "#5B2A1C", bun: 1 };
+const lena = { id: 5, shirt: K.wh, skin: "#E8B088", hair: "#5B2A1C", bun: 1 };
 const omar = { id: 7, shirt: "#7C86C6", skin: "#C98A5E" };
 
 // Maya's idea: a small paper picture of mountains, centered on the origin
@@ -104,11 +104,11 @@ const S = [
       bg(K.red);
       rays(540, 900, "rgba(255,255,255,.1)", 16, 1900, t * 0.12);
       man(540, 2080, 2.35, { ...maya, mood: -0.2, brow: 1 });
-      say(["What do", "you think?"], 540, 385, 800, 330, 142, 1 + 0.03 * Math.sin(t * 9), 1);
+      say(["What do", "you think?"], 540, 415, 800, 320, 138, 1 + 0.03 * Math.sin(t * 9), 1);
     } else {
       bg("#EFE6D2");
       man(540, 2080, 2.35, { ...maya, mood: -1.2, brow: 1 });
-      at(540, 400, lerp(1.5, 1, eo(p(t, b, 0.18))), -0.03, () => {
+      at(540, 435, lerp(1.4, 1, eo(p(t, b, 0.18))), -0.03, () => {
         cut(-420, -165, 840, 330, K.wh, 26, 4, 10);
         g.setLineDash([26, 20]);
         g.strokeStyle = "#C9BC9E";
@@ -125,7 +125,7 @@ const S = [
     const full = pop(t, A(3) + 0.1) * (1 - ei(p(t, A(4) - 0.25, 0.25))),
       z = lerp(1.8, 1, io(p(t, A(4) - 0.1, 0.9))),
       ask = pop(t, A(5) + 0.75),
-      l = eo(p(t, Z(5) - 0.35, 0.35));
+      l = eo(p(t, Z(5) - 0.95, 0.35));
     cam(z, -65 * p(z, 1, 0.8), -30 * p(z, 1, 0.8), () => {
       room(K.teal, K.dk);
       if (l > 0) {
@@ -133,7 +133,7 @@ const S = [
         poly([[530, -60], [670, -60], [790, 1400], [410, 1400]], g.fillStyle, 0);
       }
       const look = l > 0 ? { hr: [lerp(112, 158, l), lerp(-230, -390, l)], er: [132, -350] } : {};
-      man(168, 1340, 0.92, { ...ben, mood: 0.8, talk: t > A(5) + 0.7 && t < Z(5), ...look });
+      man(168, 1340, 0.92, { ...ben, mood: 0.8, talk: t > A(5) + 0.7 && t < Z(5) - 0.1, ...look });
       man(365, 1310, 0.88, { ...lena, mood: 0.8, ...look });
       man(908, 1340, 0.92, { ...omar, flip: 1, mood: 0.8, ...look });
       man(605, 1360, 0.95, { ...maya, mood: l > 0 ? -0.8 : 0.3, brow: l > 0, slump: 0.3 * l });
@@ -157,7 +157,7 @@ const S = [
       [8, 9, 0.1, beach, 875, "Too obvious"],
     ];
     const no = (t > A(7) && t < A(8)) || t > A(9);
-    man(540, 1380, 1.08, {
+    man(540, 1395, 1, {
       ...maya,
       mood: no ? -0.8 : 0.9,
       brow: no,
@@ -168,9 +168,11 @@ const S = [
     });
     thought(540, 465, cloud * 1.35, 0, 172, () => {});
     ideas.forEach(([a, b, d, pic, x, why], i) => {
-      const f = io(p(t, Z(b) - 0.12, 0.5)),
+      const q = p(t, Z(b) - 0.05, 0.5),
+        f = eo(q),
+        fall = ei(q),
         k = pop(t, A(a) + d);
-      at(lerp(540, x, f), lerp(455, 1235, f) - Math.sin(f * 3.14) * 130, k * lerp(1, 0.66, f), (i ? 0.16 : -0.16) * f + wob(i + 2), () => {
+      at(lerp(540, x, f), lerp(455, 1235, fall), k * lerp(1, 0.66, f), (i ? 0.16 : -0.16) * f + wob(i + 2), () => {
         pic(430, 290);
         cross(330, 200, p(t, A(b) + 0.1, 0.35));
       });
@@ -316,9 +318,9 @@ const S = [
       ["When?", 445, 580, 300, 1, K.mus],
       ["How far?", 820, 600, 395, -1, K.wh],
     ].forEach(([w, x, y, bw, d, c], i) => say([w], x, y, bw, 135, 80, pop(t, A(26) + 0.05 + i * 0.28) * off, d, c));
-    bubble(780, 560, 420, 290, K.wh, no, -1, 6);
-    at(780, 560, no, wob(6), () => beach(345, 220));
-    label("That's fine", 400, 340, 110, K.mus, K.ink, pop(t, A(28) + 0.05) * (1 - ei(p(t, A(29) - 0.15, 0.25))), -0.03, 8);
+    bubble(790, 595, 420, 290, K.wh, no, -1, 6);
+    at(790, 595, no, wob(6), () => beach(345, 220));
+    label("That's fine", 360, 320, 104, K.mus, K.ink, pop(t, A(28) + 0.05) * (1 - ei(p(t, A(29) - 0.15, 0.25))), -0.03, 8);
     label("They heard her idea", 540, 320, 90, K.ink, K.cream, pop(t, A(29) + 0.75), -0.02, 7);
     at(540, 570, pop(t, A(29) + 0.15), 0.02 + wob(5), () => mountains(450, 300));
   },
