@@ -23,14 +23,16 @@ def bend(f0, pitch=0, melody=1, ending=None):
     mid = np.median(semi)
     x = (on - on[0]) / max(1, on[-1] - on[0])
     move = semi - mid
-    new = np.where(move > 0, move * melody, move * (1 + (melody - 1) / 2))  # less downwards, or it growls
+    new = np.where(move > 0, move * melody, move)  # only upwards: lower than its own low notes, the voice growls
     if ending is not None:  # leave the voice's own fall and glide to this height above the middle
-        start = np.median(new[(x > 0.45) & (x < 0.6)]) if ((x > 0.45) & (x < 0.6)).any() else 0
+        start = np.interp(0.55, x, new)
         k = np.clip((x - 0.55) / 0.4, 0, 1)
         k = k * k * (3 - 2 * k)
         new = np.where(x > 0.55, start + (ending - start) * k, new)
     points = pitch if isinstance(pitch, list) else [pitch, pitch]
     new = new + np.interp(x, np.linspace(0, 1, len(points)), points)
+    w = min(9, len(new) // 2 * 2 - 1)  # 45 ms of smoothing, so no step is left where a glide begins
+    new = np.convolve(np.pad(new, w // 2, mode="edge"), np.ones(w) / w, "valid")
     out = np.zeros_like(f0)
     out[on] = np.clip(2 ** ((mid + new) / 12), 75, 330)
     return out
