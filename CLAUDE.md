@@ -36,7 +36,7 @@ This does not change the rule in `AGENTS.md` against retelling a book.
 - Very plain English. He rejected a line that skipped a step in the reasoning, and a door metaphor that was used before it was explained.
 - Send the script in chat and wait for approval before drawing.
 
-## Seasons (proposed, not yet approved)
+## Seasons (approved by Ravi, December 29, 2026)
 One book and six episodes each:
 1. Stop freezing: Think Faster, Talk Smarter (Matt Abrahams)
 2. Connect: How to Win Friends and Influence People (Dale Carnegie)
@@ -44,7 +44,9 @@ One book and six episodes each:
 4. Persuade: Influence (Robert Cialdini)
 5. Lead: Radical Candor (Kim Scott)
 
-The plan is at https://claude.ai/artifact/Q6e24KBELCSha81xeY35yo. Every script still needs Ravi's approval.
+Season 1 episodes: 1. Why your mind goes blank, 2. How to calm your nerves before you speak, 3. What to say when you're put on the spot, 4. How to answer a question that feels like an attack, 5. What to do when you have nothing to say, 6. How to stop rambling.
+
+Episodes for seasons 2 to 5 are not chosen yet. The plan is at https://claude.ai/artifact/Q6e24KBELCSha81xeY35yo. Every script still needs Ravi's approval.
 
 ## Working notes
 - Run `make.py` from the activated `.venv`.
