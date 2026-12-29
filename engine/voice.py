@@ -1,7 +1,7 @@
 """Reads script.json aloud and records when every line and word starts.
 
 Delivery is set in script.json, on a line or on its "parts", which are spoken one by one:
-speed, pause (seconds of silence after), pitch (semitones, or [start, end] for a glide), gain_db.
+speed, pause (seconds of silence after), pitch (semitones, or a list such as [0, 0, 3] for a glide), gain_db.
 """
 
 import json
@@ -13,13 +13,13 @@ SR = 24000
 
 
 def shift(a, pitch):
-    """Moves the pitch, or glides it from pitch[0] to pitch[1]. Higher also means slightly shorter."""
-    lo, hi = pitch if isinstance(pitch, list) else (pitch, pitch)
-    if not lo and not hi:
+    """Moves the pitch, or glides it through a list of pitches. Higher also means slightly shorter."""
+    points = pitch if isinstance(pitch, list) else [pitch, pitch]
+    if not any(points):
         return a
     n, up = len(a), 4
     fine = np.fft.irfft(np.fft.rfft(a), n * up) * up  # finer samples, so reading between them stays clean
-    pos = np.concatenate([[0], np.cumsum(2 ** (np.linspace(lo, hi, 2 * n) / 12))])
+    pos = np.concatenate([[0], np.cumsum(2 ** (np.interp(np.linspace(0, 1, 2 * n), np.linspace(0, 1, len(points)), points) / 12))])
     pos = pos[pos < n - 1]
     return np.interp(pos * up, np.arange(n * up), fine)
 

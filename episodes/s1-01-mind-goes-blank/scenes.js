@@ -337,9 +337,9 @@ const S = [
         g.fillStyle = K.red;
         g.fillRect(-321, -346, 642, 150);
         txt("This week", 0, -268, 104, K.wh);
-        at(0, -85, pop(t, A(30, 1)), 0, () => txt("Say one", 0, 0, 98, K.ink));
-        at(0, 20, pop(t, A(30, 1) + 0.25), 0, () => txt("plain answer", 0, 0, 88, K.ink));
-        at(0, 195, pop(t, A(30, 1) + 1.15), -0.03, () => {
+        at(0, -85, pop(t, A(30, 1) - 0.3), 0, () => txt("Say one", 0, 0, 98, K.ink));
+        at(0, 20, pop(t, A(30, 1) + 0.05), 0, () => txt("plain answer", 0, 0, 88, K.ink));
+        at(0, 195, pop(t, A(30, 1) + 1.0), -0.03, () => {
           cut(-285, -95, 570, 190, K.mus, 8, 6, 6);
           txt("before you", 0, -40, 78, K.ink);
           txt("judge it", 0, 44, 78, K.ink);
