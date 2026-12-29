@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python make.py setup | new NAME | voice EP | stills EP 0.5,12 | build EP | scene EP 3"""
+"""python make.py setup | new NAME | voice EP | stills EP 0.5,12 | check [EP] | build EP | scene EP 3"""
 
 import importlib.util
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MODELS = ROOT / "models"
-URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"
+URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 sys.path.insert(0, str(ROOT / "engine"))
 
 
@@ -27,7 +27,7 @@ def setup():
     if not os.environ.get("CHROME"):
         run("npx", "playwright", "install", "chromium")
     MODELS.mkdir(exist_ok=True)
-    for src, dst in (("kokoro-v1.0.onnx", "kokoro-timed.onnx"), ("voices-v1.0.bin", "voices.bin")):
+    for src, dst in (("kokoro-v1.0.onnx", "kokoro.onnx"), ("voices-v1.0.bin", "voices.bin")):
         if not (MODELS / dst).exists():
             print("Downloading", src)
             tmp = MODELS / (dst + ".part")
@@ -86,6 +86,8 @@ def main():
     elif cmd == "stills" and len(a) == 2:
         run("node", "engine/render.js", a[0], "stills", a[1])
         print("Stills are in build/" + a[0])
+    elif cmd == "check":
+        run("node", "engine/check.js", *a)
     elif cmd == "build" and a:
         voice(a[0])
         sound(a[0])

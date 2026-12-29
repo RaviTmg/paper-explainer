@@ -6,13 +6,15 @@ import numpy as np
 import soundfile as sf
 from align import word_starts
 from kokoro_onnx import Kokoro
+from timed_model import timed_model
+
+LATE = 0.05  # the model marks a sound about this many seconds after it is heard
 
 
 def narrate(script, build, models):
-    timed = models / "kokoro-timed.onnx"
-    k = Kokoro(str(timed if timed.exists() else models / "kokoro.onnx"), str(models / "voices.bin"))
+    k = Kokoro(str(timed_model(models)), str(models / "voices.bin"))
     if not k.has_timings:
-        print("This voice model has no word times, so caption highlights are estimated. Run setup to update it.")
+        print("This voice model has no word times, so caption highlights are estimated.")
     sr, t = 24000, 0.1
     out, lines = [np.zeros(int(t * sr))], []
     for l in script["lines"]:
@@ -31,7 +33,7 @@ def narrate(script, build, models):
             lambda w: k.tokenizer.phonemize(w, script["lang"]) if w else "",
         )
         if starts:  # without these, timeline.js estimates them
-            lines[-1]["w"] = [round(t + min(max(s - cut / sr, 0), len(a) / sr), 3) for s in starts]
+            lines[-1]["w"] = [round(t + min(max(s - cut / sr - LATE, 0), len(a) / sr), 3) for s in starts]
         out += [a, gap]
         t += (len(a) + len(gap)) / sr
     sf.write(build / "voice.wav", np.concatenate(out), sr)

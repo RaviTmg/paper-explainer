@@ -60,7 +60,7 @@ Scene numbers start at 0. Set `WORKERS=4` to render more scenes at once on a fas
 ## Limits
 
 - The captions use a Latin-alphabet font. Other scripts need another font, and a voice that supports the language.
-- Highlighted caption words follow the voice model's own timing. With an older model file (`models/kokoro.onnx`), or if a line cannot be matched to its sounds, they are estimated and can be slightly early or late. If you set up before this change, run `python make.py setup` again.
+- Highlighted caption words follow the voice model's own timing. If you use another model file, or a line cannot be matched to its sounds, they are estimated and can be further off.
 
 ## License
 
