@@ -3,8 +3,9 @@
 # Project status
 
 - Owner: Ravi. The series is **Second Door**: see the philosophy and vision below. Voice: `am_michael`, speed 0.95.
-- Episode 1, "Leverage at work", is finished in `episodes/01-second-door`. Lesson: have another option before you ask.
-- The full build works on Linux and on Ravi's Mac. The Mac build of episode 1 is complete: 62.7 seconds, 1080x1920, with sound.
+- Season 1, episode 1, "Why your mind goes blank", is drawn in `episodes/s1-01-mind-goes-blank`. Still to do: check the borrowed idea in the book, build with the real voice, and have Ravi listen.
+- "Leverage at work", made before the seasons, is finished in `episodes/01-second-door`. Lesson: have another option before you ask.
+- The full build works on Linux and on Ravi's Mac. The Mac build of "Leverage at work" is complete: 62.7 seconds, 1080x1920, with sound.
 
 ## Philosophy and vision (agreed with Ravi, December 29, 2026)
 **Promise:** Follow, and find your voice in the conversations that matter.
