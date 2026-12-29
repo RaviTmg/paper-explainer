@@ -3,7 +3,8 @@
 Delivery is set in script.json, on a line or on its "parts", which are spoken one by one:
 speed, pause (seconds of silence after), pitch (semitones, or a list such as [0, 0, 3] for a glide), gain_db,
 melody (1 is the voice as it is, 1.6 moves up and down more; also for the whole script),
-ending (semitones above the middle where the phrase should end, so a question rises).
+ending (semitones above the middle where the phrase should end, so a question rises),
+stress (one word to lean on, on a line without parts or on a part).
 """
 
 import json
@@ -14,7 +15,7 @@ import soundfile as sf
 SR = 24000
 
 
-def bend(f0, pitch=0, melody=1, ending=None):
+def bend(f0, pitch=0, melody=1, ending=None, bump=None):
     """Redraws a pitch curve (Hz, 0 where there is no voice). Progress runs over the voiced sound only."""
     on = np.where(f0 > 0)[0]
     if len(on) < 5:
@@ -32,6 +33,8 @@ def bend(f0, pitch=0, melody=1, ending=None):
         new = np.where(x > 0.55, start + (ending - start) * k, new)
     points = pitch if isinstance(pitch, list) else [pitch, pitch]
     new = new + np.interp(x, np.linspace(0, 1, len(points)), points)
+    if bump is not None:
+        new = new + 2.5 * bump[on]
     w = min(9, len(new) // 2 * 2 - 1)  # 45 ms of smoothing, so no step is left where a glide begins
     new = np.convolve(np.pad(new, w // 2, mode="edge"), np.ones(w) / w, "valid")
     out = np.zeros_like(f0)
@@ -39,16 +42,20 @@ def bend(f0, pitch=0, melody=1, ending=None):
     return out
 
 
-def shift(a, pitch=0, melody=1, ending=None):
+def shift(a, pitch=0, melody=1, ending=None, stress_at=None):
     """Changes the melody of a clip, and keeps its length and the sound of the voice."""
-    if pitch == 0 and melody == 1 and ending is None:
+    if pitch == 0 and melody == 1 and ending is None and stress_at is None:
         return a
     import pyworld as pw
 
     a = np.ascontiguousarray(a, dtype=np.float64)
     f0, t = pw.harvest(a, SR, f0_floor=60, f0_ceil=400)
     tone, breath = pw.cheaptrick(a, f0, t, SR), pw.d4c(a, f0, t, SR)
-    out = pw.synthesize(bend(f0, pitch, melody, ending), tone, breath, SR)[: len(a)]
+    near = lambda times: np.exp(-(((times - stress_at) / 0.12) ** 2))  # 1 at the stressed word, 0 away from it
+    bump = None if stress_at is None else near(t)
+    out = pw.synthesize(bend(f0, pitch, melody, ending, bump), tone, breath, SR)[: len(a)]
+    if bump is not None:
+        out *= 10 ** (2.5 * near(np.arange(len(out)) / SR) / 20)
     if ending is not None:  # a voice fades at the end; lift it so the glide is heard
         out *= 10 ** (np.interp(np.linspace(0, 1, len(out)), [0, 0.5, 0.8, 1], [0, 0, 4, 4]) / 20)
     return out
@@ -60,6 +67,47 @@ def word_times(text, start, length):
     size = [len(x) + 1.5 + (4 if x[-1] in ".," else 0) for x in w]
     total = sum(size) - (4 if w[-1][-1] in ".," else 0)
     return [round(start + sum(size[:i]) / total * length, 3) for i in range(len(w))]
+
+
+VOWELS = "aeiouyæɐɑɒɔəɚɛɜɪʊʌᵻ"
+
+
+def syllables(sounds):
+    return sum(c in VOWELS and (i == 0 or sounds[i - 1] not in VOWELS) for i, c in enumerate(sounds))
+
+
+def lean(phonemes, index):
+    """Moves the stress of a sentence to one word: marks that word, unmarks the short words beside it."""
+    w = phonemes.split(" ")
+    for i in (index - 1, index + 1):
+        if 0 <= i < len(w) and syllables(w[i]) < 2:
+            w[i] = w[i].replace("ˈ", "").replace("ˌ", "")
+    x = w[index]
+    if "ˈ" not in x:
+        x = x.replace("ˌ", "ˈ", 1)
+    if "ˈ" not in x:
+        k = next(i for i, c in enumerate(x) if c in VOWELS)
+        x = x[:k] + "ˈ" + x[k:]
+    w[index] = x
+    return " ".join(w)
+
+
+def find(text, word):
+    """Position of a stressed word in a text."""
+    clean = [x.strip(".,?!").lower() for x in text.split(" ")]
+    if clean.count(word.lower()) != 1:
+        raise ValueError(f"The stressed word {word!r} must be in {text!r} exactly once")
+    return clean.index(word.lower())
+
+
+def loudest(a, text, index):
+    """Time of the loudest sound around a word's estimated place."""
+    w = word_times(text, 0, len(a) / SR) + [len(a) / SR]
+    lo, hi = max(0, w[index] - 0.08), min(len(a) / SR, w[index + 1] + 0.08)
+    hop = SR // 100
+    level = np.convolve(a**2, np.ones(hop * 5) / (hop * 5), "same")
+    i, j = int(lo * SR), int(hi * SR)
+    return (i + np.argmax(level[i:j])) / SR
 
 
 def trim(a):
@@ -75,8 +123,10 @@ def perform(speak, line, melody=1):
     out, starts, words, n = [], [], [], 0
     for i, q in enumerate(parts):
         get = lambda key, other=0: q.get(key, line.get(key, other))
-        clip = trim(speak(q["text"], get("speed")))
-        clip = shift(clip, get("pitch"), get("melody", melody), get("ending", None)) * 10 ** (get("gain_db") / 20)
+        k = find(q["text"], q["stress"]) if q.get("stress") else None
+        clip = trim(speak(q["text"], get("speed"), k))
+        spot = None if k is None else loudest(clip, q["text"], k)
+        clip = shift(clip, get("pitch"), get("melody", melody), get("ending", None), spot) * 10 ** (get("gain_db") / 20)
         fade = np.linspace(0, 1, min(len(clip) // 2, 120))
         clip[: len(fade)] *= fade
         clip[len(clip) - len(fade) :] *= fade[::-1]
@@ -96,8 +146,14 @@ def narrate(script, build, models):
 
     k = Kokoro(str(models / "kokoro.onnx"), str(models / "voices.bin"))
 
-    def speak(text, speed):
-        return k.create(text, voice=script["voice"], speed=speed or script["speed"], lang=script["lang"])[0]
+    def speak(text, speed, stress=None):
+        how = dict(voice=script["voice"], speed=speed or script["speed"], lang=script["lang"])
+        if stress is None:
+            return k.create(text, **how)[0]
+        sounds = k.tokenizer.phonemize(text, script["lang"])
+        if len(sounds.split(" ")) != len(text.split(" ")):
+            raise ValueError(f"Cannot stress a word in {text!r}: the voice joins some of its words")
+        return k.create(lean(sounds, stress), is_phonemes=True, **how)[0]
 
     t = 0.1
     out, lines = [np.zeros(int(t * SR))], []

@@ -10,7 +10,7 @@
       {"text": "what do you think?", "pitch": 0, "gain_db": 1.5, "ending": 3}
     ]},
     {"scene": 0, "id": 2, "text": "And your mind goes blank.", "pause": 0.88, "speed": 0.83, "pitch": [0.0, -2.25], "gain_db": -2},
-    {"scene": 1, "id": 3, "text": "But it isn't empty.", "pause": 0.53, "speed": 0.92, "pitch": [0.75, -0.75], "gain_db": 1},
+    {"scene": 1, "id": 3, "text": "But it isn't empty.", "pause": 0.53, "speed": 0.92, "pitch": [0.75, -0.75], "gain_db": 1, "stress": "isn't"},
     {"scene": 1, "id": 4, "text": "Watch Maya.", "pause": 0.44, "speed": 0.94, "pitch": 1.5, "gain_db": 1.5},
     {"scene": 1, "id": 5, "text": "Her friends ask, where should we go?", "pause": 0.97, "speed": 1.15, "parts": [
       {"text": "Her friends ask,", "pause": 0.16, "pitch": 0.0, "gain_db": 0},
@@ -35,15 +35,15 @@
       {"text": "anything is fine.", "pitch": [-0.75, -3.0], "gain_db": -3.5}
     ]},
     {"scene": 3, "id": 11, "text": "See what happened?", "pause": 0.48, "speed": 0.99, "pitch": 0, "gain_db": 1, "ending": 6},
-    {"scene": 3, "id": 12, "text": "She had answers.", "pause": 0.57, "speed": 0.83, "pitch": [1.5, 0.0], "gain_db": 2},
-    {"scene": 3, "id": 13, "text": "She said no to every one.", "pause": 0.84, "speed": 0.89, "pitch": [0.45, -1.8], "gain_db": 0.5},
+    {"scene": 3, "id": 12, "text": "She had answers.", "pause": 0.57, "speed": 0.83, "pitch": [1.5, 0.0], "gain_db": 2, "stress": "had"},
+    {"scene": 3, "id": 13, "text": "She said no to every one.", "pause": 0.84, "speed": 0.89, "pitch": [0.45, -1.8], "gain_db": 0.5, "stress": "no"},
     {"scene": 4, "id": 14, "text": "Why?", "pause": 0.66, "speed": 0.88, "pitch": 0, "gain_db": 2, "ending": 4},
-    {"scene": 4, "id": 15, "text": "She thought she needed a great answer.", "pause": 0.4, "speed": 1.0, "pitch": 0.0, "gain_db": -0.5},
-    {"scene": 4, "id": 16, "text": "But this wasn't a test.", "pause": 0.57, "speed": 0.87, "pitch": [1.2, -0.75], "gain_db": 2},
+    {"scene": 4, "id": 15, "text": "She thought she needed a great answer.", "pause": 0.4, "speed": 1.0, "pitch": 0.0, "gain_db": -0.5, "stress": "great"},
+    {"scene": 4, "id": 16, "text": "But this wasn't a test.", "pause": 0.57, "speed": 0.87, "pitch": [1.2, -0.75], "gain_db": 2, "stress": "test"},
     {"scene": 4, "id": 17, "text": "Her friends were just talking.", "pause": 1.9, "speed": 0.94, "pitch": [0.45, -0.45], "gain_db": -1},
     {"scene": 5, "id": 18, "text": "So next time, give a plain answer.", "pause": 0.48, "speed": 1.06, "parts": [
       {"text": "So next time,", "pause": 0.24, "pitch": 0.75, "gain_db": 0},
-      {"text": "give a plain answer.", "pitch": [1.5, 0.0], "gain_db": 1.5}
+      {"text": "give a plain answer.", "stress": "plain", "pitch": [1.5, 0.0], "gain_db": 1.5}
     ]},
     {"scene": 5, "id": 19, "text": "One. Say the simple thing.", "pause": 0.31, "speed": 1.06, "parts": [
       {"text": "One.", "pause": 0.28, "pitch": 1.5, "gain_db": 2},
@@ -60,13 +60,13 @@
       {"text": "Ask them back.", "pitch": 0.0, "gain_db": 0.5}
     ]},
     {"scene": 5, "id": 24, "text": "What do you think?", "pause": 0.75, "speed": 1.02, "pitch": 0, "gain_db": 1, "ending": 5},
-    {"scene": 6, "id": 25, "text": "Now nobody is staring at Maya.", "pause": 0.35, "speed": 0.99, "pitch": [0.0, -0.75], "gain_db": -1},
+    {"scene": 6, "id": 25, "text": "Now nobody is staring at Maya.", "pause": 0.35, "speed": 0.99, "pitch": [0.0, -0.75], "gain_db": -1, "stress": "nobody"},
     {"scene": 6, "id": 26, "text": "They're all talking.", "pause": 0.48, "speed": 1.06, "pitch": [0.75, 1.8], "gain_db": 1.5},
     {"scene": 6, "id": 27, "text": "One friend still wants the beach.", "pause": 0.4, "speed": 1.04, "pitch": [0.0, 0.75], "gain_db": 0},
     {"scene": 6, "id": 28, "text": "That's fine.", "pause": 0.53, "speed": 0.89, "pitch": [0.0, -1.5], "gain_db": -1.5},
     {"scene": 6, "id": 29, "text": "This time, they heard her idea.", "pause": 0.84, "speed": 0.97, "parts": [
       {"text": "This time,", "pause": 0.28, "pitch": 0.0, "gain_db": 0},
-      {"text": "they heard her idea.", "pitch": [1.5, 0.0], "gain_db": 2}
+      {"text": "they heard her idea.", "stress": "heard", "pitch": [1.5, 0.0], "gain_db": 2}
     ]},
     {"scene": 7, "id": 30, "text": "This week, say one plain answer before you judge it.", "pause": 0.53, "speed": 1.08, "parts": [
       {"text": "This week,", "pause": 0.24, "pitch": 0.75, "gain_db": 1},
@@ -78,7 +78,7 @@
     ]},
     {"scene": 7, "id": 32, "text": "So. What did you almost say today?", "pause": 2.2, "speed": 0.98, "parts": [
       {"text": "So.", "pause": 0.4, "pitch": 0.0, "gain_db": 0},
-      {"text": "What did you almost say today?", "pitch": 0, "gain_db": -1, "ending": 3}
+      {"text": "What did you almost say today?", "stress": "almost", "pitch": 0, "gain_db": -1, "ending": 3}
     ]}
   ]
 }
