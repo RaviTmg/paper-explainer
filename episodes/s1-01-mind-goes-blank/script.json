@@ -5,12 +5,11 @@
   "lang": "en-us",
   "melody": 1.6,
   "lines": [
-    {"scene": 0, "id": 1, "text": "Someone asks, what do you think?", "pause": 0.31, "speed": 1.11, "parts": [
-      {"text": "Someone asks,", "pause": 0.2, "pitch": 0.75, "gain_db": 0},
-      {"text": "what do you think?", "pitch": 0, "gain_db": 1.5, "ending": 3}
+    {"scene": 0, "id": 1, "text": "Your mind didn't go blank.", "pause": 0.5, "speed": 0.95, "stress": "didn't", "gain_db": 1},
+    {"scene": 0, "id": 2, "text": "You said no to every answer.", "pause": 0.8, "speed": 0.92, "parts": [
+      {"text": "You said no", "pause": 0.2, "stress": "no", "gain_db": 1},
+      {"text": "to every answer.", "pitch": [0.0, -1.8]}
     ]},
-    {"scene": 0, "id": 2, "text": "And your mind goes blank.", "pause": 0.88, "speed": 0.83, "pitch": [0.0, -2.25], "gain_db": -2},
-    {"scene": 1, "id": 3, "text": "But it isn't empty.", "pause": 0.53, "speed": 0.92, "pitch": [0.75, -0.75], "gain_db": 1, "stress": "isn't"},
     {"scene": 1, "id": 4, "text": "Watch Maya.", "pause": 0.44, "speed": 0.94, "pitch": 1.5, "gain_db": 1.5},
     {"scene": 1, "id": 5, "text": "Her friends ask, where should we go?", "pause": 0.97, "speed": 1.15, "parts": [
       {"text": "Her friends ask,", "pause": 0.16, "pitch": 0.0, "gain_db": 0},
@@ -34,7 +33,6 @@
       {"text": "um,", "pause": 0.32, "pitch": -0.75, "gain_db": -2},
       {"text": "anything is fine.", "pitch": [-0.75, -3.0], "gain_db": -3.5}
     ]},
-    {"scene": 3, "id": 11, "text": "See what happened?", "pause": 0.48, "speed": 0.99, "pitch": 0, "gain_db": 1, "ending": 6},
     {"scene": 3, "id": 12, "text": "She had answers.", "pause": 0.57, "speed": 0.83, "pitch": [1.5, 0.0], "gain_db": 2, "stress": "had"},
     {"scene": 3, "id": 13, "text": "She said no to every one.", "pause": 0.84, "speed": 0.89, "pitch": [0.45, -1.8], "gain_db": 0.5, "stress": "no"},
     {"scene": 4, "id": 14, "text": "Why?", "pause": 0.66, "speed": 0.88, "pitch": 0, "gain_db": 2, "ending": 4},
@@ -71,10 +69,6 @@
     {"scene": 7, "id": 30, "text": "This week, say one plain answer before you judge it.", "pause": 0.53, "speed": 1.08, "parts": [
       {"text": "This week,", "pause": 0.24, "pitch": 0.75, "gain_db": 1},
       {"text": "say one plain answer before you judge it.", "pitch": [0.75, -0.75], "gain_db": 0.5}
-    ]},
-    {"scene": 7, "id": 31, "text": "Follow, and find your voice.", "pause": 0.62, "speed": 1.02, "parts": [
-      {"text": "Follow,", "pause": 0.2, "pitch": 0.75, "gain_db": 1},
-      {"text": "and find your voice.", "pitch": [1.5, -0.45], "gain_db": 1.5}
     ]},
     {"scene": 7, "id": 32, "text": "So. What did you almost say today?", "pause": 2.2, "speed": 0.98, "parts": [
       {"text": "So.", "pause": 0.4, "pitch": 0.0, "gain_db": 0},

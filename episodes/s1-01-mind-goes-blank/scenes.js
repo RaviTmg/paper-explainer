@@ -90,40 +90,47 @@ function cross(w, h, k, z = 26) {
 }
 const S = [
   (t) => {
-    // hook: the question, then nothing
-    const b = Z(2) - 0.75,
-      k = t >= b,
-      im = p(t, b, 0.4),
-      q = im > 0 && im < 1 ? Math.sin(im * 26) * (1 - im) * 22 : 0,
-      z = 1 + 0.035 * t;
+    // hook: it was not blank. There were answers, and each one got a no
+    const go = A(2) - 0.12,
+      z = 1 + 0.03 * t,
+      hit = (i) => A(2, 1) - 0.4 + i * 0.35,
+      q = [0, 1, 2].reduce((a, i) => a + (t > hit(i) && t < hit(i) + 0.25 ? Math.sin((t - hit(i)) * 50) * 12 * (1 - (t - hit(i)) / 0.25) : 0), 0);
+    bg(K.red);
+    rays(540, 900, "rgba(255,255,255,.1)", 16, 1900, t * 0.12);
     g.save();
     g.translate(540 + q, 900);
     g.scale(z, z);
     g.translate(-540, -900);
-    if (!k) {
-      bg(K.red);
-      rays(540, 900, "rgba(255,255,255,.1)", 16, 1900, t * 0.12);
-      man(540, 2080, 2.35, { ...maya, mood: -0.2, brow: 1 });
-      say(["What do", "you think?"], 540, 415, 800, 320, 138, 1 + 0.03 * Math.sin(t * 9), 1);
-    } else {
-      bg("#EFE6D2");
-      man(540, 2080, 2.35, { ...maya, mood: -1.2, brow: 1 });
-      at(540, 435, lerp(1.4, 1, eo(p(t, b, 0.18))), -0.03, () => {
-        cut(-420, -165, 840, 330, K.wh, 26, 4, 10);
-        g.setLineDash([26, 20]);
-        g.strokeStyle = "#C9BC9E";
-        g.lineWidth = 7;
-        g.strokeRect(-385, -130, 770, 260);
-        g.setLineDash([]);
-        txt("...", 0, -22, 190, K.ink);
-      });
-    }
+    man(540, 2080, 2.35, { ...maya, mood: t > hit(0) ? -1.1 : -0.3, brow: 1 });
+    at(540, 435 - 900 * ei(p(t, go - 0.1, 0.3)), 1, -0.03 + wob(3), () => {
+      cut(-420, -165, 840, 330, K.wh, 26, 4, 10);
+      g.setLineDash([26, 20]);
+      g.strokeStyle = "#C9BC9E";
+      g.lineWidth = 7;
+      g.strokeRect(-385, -130, 770, 260);
+      g.setLineDash([]);
+      txt("Blank?", 0, 8, 200, K.ink);
+      cross(640, 170, p(t, lerp(A(1), Z(1), 0.32), 0.35), 34);
+    });
+    [
+      ["Maybe...", 300, 325, -0.05],
+      ["I think...", 755, 345, 0.05],
+      ["What if...", 540, 530, -0.02],
+    ].forEach(([w, x, y, r], i) =>
+      at(x, y, pop(t, go + 0.1 + i * 0.14), r + wob(i + 4), () => {
+        cut(-215, -85, 430, 170, K.wh, 16, i + 3, 7);
+        txt(w, 0, 6, 92, K.ink);
+        at(125, 52, 0.85 * pop(t, hit(i), 0.22), -0.16, () => {
+          cut(-120, -72, 240, 144, K.ink, 14, i + 5, 6);
+          txt("NO", 0, 6, 128, K.wh);
+        });
+      }),
+    );
     g.restore();
   },
   (t) => {
-    // look closer: there were ideas in there. Then the question again, from the start
-    const full = pop(t, A(3) + 0.1) * (1 - ei(p(t, A(4) - 0.25, 0.25))),
-      z = lerp(1.8, 1, io(p(t, A(4) - 0.1, 0.9))),
+    // the question, from the start
+    const z = lerp(1.8, 1, io(p(t, A(4) + 0.1, 0.9))),
       ask = pop(t, A(5, 1)),
       l = eo(p(t, Z(5) - 0.95, 0.35));
     cam(z, -65 * p(z, 1, 0.8), -30 * p(z, 1, 0.8), () => {
@@ -137,10 +144,6 @@ const S = [
       man(365, 1310, 0.88, { ...lena, mood: 0.8, ...look });
       man(908, 1340, 0.92, { ...omar, flip: 1, mood: 0.8, ...look });
       man(605, 1360, 0.95, { ...maya, mood: l > 0 ? -0.8 : 0.3, brow: l > 0, slump: 0.3 * l });
-    });
-    thought(540, 430, full * 1.12, 0, 215, () => {
-      at(-92, -12, 1, -0.07, () => mountains(210, 150));
-      at(98, 18, 1, 0.07, () => beach(210, 150));
     });
     label("Watch Maya", 540, 400, 120, K.mus, K.ink, pop(t, A(4) + 0.05) * (1 - ei(p(t, A(5, 1) - 0.25, 0.22))), -0.03, 5);
     say(["Where should", "we go?"], 440, 480, 740, 280, 100, ask, 1);
@@ -211,7 +214,6 @@ const S = [
         });
       });
     });
-    label("What happened?", 540, 330, 108, K.ink, K.cream, pop(t, A(11) + 0.05) * (1 - ei(p(t, A(12) - 0.2, 0.2))), -0.03, 4);
     label("She had answers", 540, 330, 104, K.ink, K.cream, pop(t, A(12) + 0.15), 0.02, 6);
   },
   (t) => {
@@ -256,41 +258,46 @@ const S = [
       txt("Think Faster, Talk Smarter", 0, -6, 60, K.ink);
       txt("Matt Abrahams", 0, 68, 54, K.teal);
     });
-    say(["Ha!"], 235, 640, 210, 130, 84, pop(t, A(17) + 0.5), 1);
-    say(["Same!"], 840, 640, 310, 130, 84, pop(t, A(17) + 1.0), -1, K.mus);
   },
   (t) => {
-    // three steps
+    // three steps, said to her friends, who react to each one
     const n = [A(19), A(21), A(23)],
       on = t < n[0] - 0.15 ? 0 : t < n[1] - 0.15 ? 1 : t < n[2] - 0.15 ? 2 : 3,
-      out = (i) => (i < 3 ? 1 - ei(p(t, n[i] - 0.25, 0.22)) : 1);
-    bg(K.sky);
-    cut(-40, 1270, 1160, 900, K.teal, 14, 6, 8);
-    man(540, 1400, 0.86, {
+      out = (i) => (i < 3 ? 1 - ei(p(t, n[i] - 0.25, 0.22)) : 1),
+      says = [20, 22, 24].some((i) => t > A(i) && t < Z(i)),
+      heard = p(t, A(20) + 0.6, 0.3),
+      nice = pop(t, Z(22) - 0.1) * out(2),
+      asked = eo(p(t, A(24) + 0.35, 0.35)),
+      up = (a) => (asked > 0 ? { hr: [lerp(112, 135, asked), lerp(-230, -540 + 14 * Math.sin(t * 7 + a), asked)], er: [140, -400] } : {});
+    room(K.sky, K.teal);
+    man(490, 1340, 0.85, { ...ben, mood: lerp(0.2, 1, heard), ...up(0) });
+    man(700, 1320, 0.83, { ...lena, mood: lerp(0.2, 1.2, heard), talk: nice > 0.5 && t < Z(22) + 0.5 });
+    man(905, 1345, 0.85, { ...omar, flip: 1, mood: lerp(0.2, 1, heard), ...up(2) });
+    man(235, 1400, 0.92, {
       ...maya,
       mood: on ? 0.9 : 0.4,
-      talk: [20, 22, 24].some((i) => t > A(i) && t < Z(i)),
-      hr: on == 3 ? [190, -300 + 8 * Math.sin(t * 6)] : on ? [150, -360 + 12 * Math.sin(t * 6)] : undefined,
-      hl: on == 3 ? [-190, -300 + 8 * Math.sin(t * 6)] : undefined,
+      talk: says,
+      hr: on ? [165, -340 + 12 * Math.sin(t * 6)] : undefined,
       er: on ? [140, -330] : undefined,
     });
     // step counter
     [1, 2, 3].forEach((i) => {
       const a = on == i;
-      at(540 + (i - 2) * 200, 280, pop(t, A(18) + 0.9 + i * 0.2) * (a ? 1.18 : 0.9), wob(i), () => {
+      at(540 + (i - 2) * 200, 280, pop(t, A(18) + 0.7 + i * 0.2) * (a ? 1.18 : 0.9), wob(i), () => {
         blob(0, 0, 66, 66, a ? K.red : i < on ? K.teal : K.wh, 9);
         txt(i, 0, 5, 88, a || i < on ? K.wh : K.ink);
       });
     });
     label("Plain answer", 540, 520, 124, K.mus, K.ink, pop(t, A(18, 1) + 0.1) * out(0), -0.03, 9);
     ["Say the simple thing", "Give one reason", "Ask them back"].forEach((w, i) => {
-      label(w, 540, 470, i ? 98 : 84, K.ink, K.cream, pop(t, n[i] + 0.3) * out(i + 1), [-0.02, 0.02, -0.02][i], i + 4);
+      label(w, 540, 455, i ? 98 : 84, K.ink, K.cream, pop(t, n[i] + 0.3) * out(i + 1), [-0.02, 0.02, -0.02][i], i + 4);
     });
     const k = pop(t, A(20) + 0.05) * out(1);
-    bubble(540, 695, 420, 230, K.wh, k, 1, 3);
-    at(540, 695, k, wob(3), () => mountains(350, 180));
-    say(["It's quiet", "there"], 540, 695, 580, 225, 92, pop(t, A(22) + 0.05) * out(2), 1);
-    say(["What do", "you think?"], 540, 695, 600, 225, 92, pop(t, A(24) + 0.05), 1);
+    bubble(275, 680, 400, 220, K.wh, k, 1, 3);
+    at(275, 680, k, wob(3), () => mountains(330, 170));
+    say(["It's quiet", "there"], 330, 680, 530, 220, 92, pop(t, A(22) + 0.05) * out(2), 1);
+    say(["Nice!"], 745, 730, 270, 130, 84, nice, 1, K.mus);
+    say(["What do", "you think?"], 340, 680, 550, 220, 92, pop(t, A(24) + 0.05), 1);
   },
   (t) => {
     // the same group, a different ending
@@ -326,7 +333,7 @@ const S = [
   },
   (t) => {
     // try it, then the end card
-    const e = io(p(t, A(31) - 0.4, 0.55));
+    const e = io(p(t, A(32) - 0.45, 0.5));
     bg(K.teal);
     rays(540, 800, "rgba(255,255,255,.08)", 18, 1700, t * 0.08);
     cut(-40, 1230, 1160, 900, K.dk, 14, 6, 8);
@@ -349,11 +356,14 @@ const S = [
     if (e > 0) {
       torn(-20, lerp(2000, -60, e), 1120, 2100, K.red, 5);
       if (e > 0.9) {
-        const a = A(31) + 0.2,
-          q = pop(t, A(32, 1) + 0.05);
-        label("Find your voice", 540, 330, 112, K.mus, K.ink, pop(t, a), -0.025, 7);
-        man(540, 1310, 0.9, { ...maya, mood: 1.1, talk: t > A(31) && t < Z(31), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
-        say(["What did you", "almost say?"], 540, 565, 740, 220, 90, q, 1);
+        const a = A(32) + 0.1,
+          q = pop(t, A(32, 1) + 0.05),
+          tap = Z(32) + 0.15,
+          press = t > tap ? 1 - 0.1 * Math.sin(Math.PI * p(t, tap, 0.3)) : 1;
+        label("Follow", 540, 325, 150, t > tap + 0.15 ? K.teal : K.mus, t > tap + 0.15 ? K.wh : K.ink, pop(t, a) * press, -0.025, 7);
+        label("and find your voice", 540, 482, 80, K.ink, K.cream, pop(t, a + 0.2), 0.012, 5);
+        man(540, 1310, 0.84, { ...maya, mood: 1.1, talk: t > A(32) && t < Z(32), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
+        say(["What did you", "almost say?"], 540, 672, 740, 205, 90, q, 1);
         at(540, 1375, pop(t, a + 0.5), 0, () => txt("Season 1: Stop freezing, 1 of 6", 0, 0, 56, K.cream));
       }
     }

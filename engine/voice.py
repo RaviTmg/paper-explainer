@@ -153,37 +153,53 @@ def save(out, rate, t, lines, script, build):
 
 
 def recorded(script, rec, src, build):
-    """Uses a finished recording. rec (voice.json) holds the file name and, for every line id, "at": the start of
-    each part and the end of the line, "more": extra silence after it, and "gain_db"."""
-    if not (src / rec["file"]).exists():
-        raise SystemExit(f"Put the recording at {src / rec['file']}")
-    rate = 48000
-    cmd = ["ffmpeg", "-loglevel", "error", "-i", str(src / rec["file"]), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"]
-    a = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, dtype="<f4").astype(float)
-    out, lines, cut, t = [], [], 0, 0.0
-    for i, l in enumerate(script["lines"]):
-        r = rec["lines"][str(l["id"])]
+    """Uses finished recordings. rec (voice.json) holds the main file name and, for every line id, "at": the start of
+    each part and the end of the line, "gap": silence before the next line (as recorded if missing), "gain_db", and
+    "file" if the line is in another recording. Keep an entry for a spoken line that the script no longer uses."""
+    rate, audio = 48000, {}
+    name = lambda r: r.get("file", rec["file"])
+    for f in dict.fromkeys(name(rec["lines"][str(l["id"])]) for l in script["lines"]):
+        if not (src / f).exists():
+            raise SystemExit(f"Put the recording at {src / f}")
+        cmd = ["ffmpeg", "-loglevel", "error", "-i", str(src / f), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"]
+        audio[f] = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, dtype="<f4").astype(float)
+
+    def room(r):
+        """Silence that belongs to a line, before and after it: half the way to its neighbours."""
+        same = [q["at"] for q in rec["lines"].values() if name(q) == name(r) and q is not r]
+        a, b = r["at"][0], r["at"][-1]
+        before = [(a - q[-1]) / 2 for q in same if q[-1] <= a]
+        after = [(q[0] - b) / 2 for q in same if q[0] >= b]
+        return min(before, default=min(a, 0.14)), min(after, default=len(audio[name(r)]) / rate - b)
+
+    out, lines, t = [], [], 0.0
+    rows = [rec["lines"][str(l["id"])] for l in script["lines"]]
+    head = room(rows[0])[0]
+    for i, (l, r) in enumerate(zip(script["lines"], rows)):
         *starts, end = r["at"]
         texts = [q["text"] for q in l.get("parts") or [l]]
         if len(starts) != len(texts):
             raise ValueError(f"voice.json needs {len(texts)} starts and one end for line {l['id']}")
-        last = i == len(script["lines"]) - 1
-        stop = len(a) / rate if last else (end + rec["lines"][str(script["lines"][i + 1]["id"])]["at"][0]) / 2
-        clip = a[int(cut * rate) : int(stop * rate)] * 10 ** (r.get("gain_db", 0) / 20)
+        tail, lead = room(r)[1], room(rows[i + 1])[0] if i + 1 < len(rows) else 0
+        gap = r.get("gap", tail + lead)
+        if gap < tail + lead:  # shorter than recorded: trim both sides
+            tail, lead = tail * gap / (tail + lead), lead * gap / (tail + lead)
+        a = audio[name(r)]
+        clip = a[int((starts[0] - head) * rate) : int((end + tail) * rate)] * 10 ** (r.get("gain_db", 0) / 20)
         fade = np.linspace(0, 1, min(len(clip) // 2, 480))
         clip[: len(fade)] *= fade
         clip[len(clip) - len(fade) :] *= fade[::-1]
-        move = t - cut
+        move = t - (starts[0] - head)
         ends = [s - 0.15 for s in starts[1:]] + [end]
         line = dict(s=l["scene"], id=l["id"], x=l["text"], a=round(starts[0] + move, 3), b=round(end + move, 3))
         line["w"] = [round(w + move, 3) for x, s, e in zip(texts, starts, ends) for w in word_times(x, s, e - s)]
         if len(starts) > 1:
             line["p"] = [round(s + move, 3) for s in starts]
         lines.append(line)
-        more = np.zeros(int(r.get("more", 0) * rate))
+        more = np.zeros(int((gap - tail - lead) * rate))
         out += [clip, more]
         t += (len(clip) + len(more)) / rate
-        cut = stop
+        head = lead
     return save(out, rate, t, lines, script, build)
 
 

@@ -2,7 +2,7 @@
 
 # Project status
 
-- Owner: Ravi. The series is **Second Door**: see the philosophy and vision below. Voice: `am_michael`, speed 0.95.
+- Owner: Ravi. The series is **Second Door**: see the philosophy and vision below. Episode 1 of season 1 uses Ravi's ElevenLabs voice "Alex" (v4), take 2, with a new hook recorded later. The mp3 files are in `/mnt/project-files/s1-01/`, not in git.
 - Season 1, episode 1, "Why your mind goes blank", is in `episodes/s1-01-mind-goes-blank`. Ravi approved the rewritten script (Maya says no to her own ideas) and it is checked against chapter 2 of the book. The three steps are our own words, not the author's. Do not post the video until he has watched it.
 - "Leverage at work", made before the seasons, is finished in `episodes/01-second-door`. Lesson: have another option before you ask.
 - The full build works on Linux and on Ravi's Mac. The Mac build of "Leverage at work" is complete: 62.7 seconds, 1080x1920, with sound.
