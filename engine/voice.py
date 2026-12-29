@@ -8,6 +8,7 @@ stress (one word to lean on, on a line without parts or on a part).
 """
 
 import json
+import subprocess
 
 import numpy as np
 import soundfile as sf
@@ -141,6 +142,51 @@ def perform(speak, line, melody=1):
     return np.concatenate(out), starts, words
 
 
+def save(out, rate, t, lines, script, build):
+    voice = np.concatenate(out)
+    voice *= min(1, 0.98 / np.abs(voice).max())  # one level for the whole file, so loud and quiet lines stay apart
+    sf.write(build / "voice.wav", voice, rate)
+    d = json.dumps(dict(dur=t, anchors=script.get("anchors", []), lines=lines))
+    (build / "timing.json").write_text(d, encoding="utf8")
+    (build / "timing.js").write_text("const T=" + d, encoding="utf8")
+    return t
+
+
+def recorded(script, rec, src, build):
+    """Uses a finished recording. rec (voice.json) holds the file name and, for every line id, "at": the start of
+    each part and the end of the line, "more": extra silence after it, and "gain_db"."""
+    if not (src / rec["file"]).exists():
+        raise SystemExit(f"Put the recording at {src / rec['file']}")
+    rate = 48000
+    cmd = ["ffmpeg", "-loglevel", "error", "-i", str(src / rec["file"]), "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"]
+    a = np.frombuffer(subprocess.run(cmd, capture_output=True, check=True).stdout, dtype="<f4").astype(float)
+    out, lines, cut, t = [], [], 0, 0.0
+    for i, l in enumerate(script["lines"]):
+        r = rec["lines"][str(l["id"])]
+        *starts, end = r["at"]
+        texts = [q["text"] for q in l.get("parts") or [l]]
+        if len(starts) != len(texts):
+            raise ValueError(f"voice.json needs {len(texts)} starts and one end for line {l['id']}")
+        last = i == len(script["lines"]) - 1
+        stop = len(a) / rate if last else (end + rec["lines"][str(script["lines"][i + 1]["id"])]["at"][0]) / 2
+        clip = a[int(cut * rate) : int(stop * rate)] * 10 ** (r.get("gain_db", 0) / 20)
+        fade = np.linspace(0, 1, min(len(clip) // 2, 480))
+        clip[: len(fade)] *= fade
+        clip[len(clip) - len(fade) :] *= fade[::-1]
+        move = t - cut
+        ends = [s - 0.15 for s in starts[1:]] + [end]
+        line = dict(s=l["scene"], id=l["id"], x=l["text"], a=round(starts[0] + move, 3), b=round(end + move, 3))
+        line["w"] = [round(w + move, 3) for x, s, e in zip(texts, starts, ends) for w in word_times(x, s, e - s)]
+        if len(starts) > 1:
+            line["p"] = [round(s + move, 3) for s in starts]
+        lines.append(line)
+        more = np.zeros(int(r.get("more", 0) * rate))
+        out += [clip, more]
+        t += (len(clip) + len(more)) / rate
+        cut = stop
+    return save(out, rate, t, lines, script, build)
+
+
 def narrate(script, build, models):
     from kokoro_onnx import Kokoro
 
@@ -166,10 +212,4 @@ def narrate(script, build, models):
             lines[-1]["w"] = [round(t + x, 3) for x in words]
         out += [a, gap]
         t += (len(a) + len(gap)) / SR
-    voice = np.concatenate(out)
-    voice *= min(1, 0.98 / np.abs(voice).max())  # one level for the whole file, so loud and quiet lines stay apart
-    sf.write(build / "voice.wav", voice, SR)
-    d = json.dumps(dict(dur=t, anchors=script.get("anchors", []), lines=lines))
-    (build / "timing.json").write_text(d, encoding="utf8")
-    (build / "timing.js").write_text("const T=" + d, encoding="utf8")
-    return t
+    return save(out, SR, t, lines, script, build)

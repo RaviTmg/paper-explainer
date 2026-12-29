@@ -129,7 +129,8 @@ class Mix:
             self.music(pluck(m, 2.2), end + 0.1, 0.2)
 
     def save(self):
-        v = resample_poly(sf.read(self.build / "voice.wav")[0], 2, 1)
+        v, rate = sf.read(self.build / "voice.wav")
+        v = resample_poly(v, sr // rate, 1)
         N = self.N
         v = np.pad(v, (0, max(0, N - len(v))))[:N]
         v = sosfilt(butter(2, 75, "hp", fs=sr, output="sos"), v)

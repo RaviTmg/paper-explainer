@@ -44,10 +44,12 @@ def folders(ep):
 
 
 def voice(ep):
-    from voice import narrate
+    from voice import narrate, recorded
 
     src, out = folders(ep)
-    sec = narrate(json.loads((src / "script.json").read_text(encoding="utf8")), out, MODELS)
+    script = json.loads((src / "script.json").read_text(encoding="utf8"))
+    rec = src / "voice.json"  # present when the episode uses a finished recording
+    sec = recorded(script, json.loads(rec.read_text(encoding="utf8")), src, out) if rec.exists() else narrate(script, out, MODELS)
     print(f"Narration: {sec:.1f} seconds")
 
 
