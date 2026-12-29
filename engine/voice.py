@@ -25,7 +25,8 @@ def bend(f0, pitch=0, melody=1, ending=None):
     move = semi - mid
     new = np.where(move > 0, move * melody, move)  # only upwards: lower than its own low notes, the voice growls
     if ending is not None:  # leave the voice's own fall and glide to this height above the middle
-        start = np.interp(0.55, x, new)
+        near = new[(x > 0.45) & (x < 0.6)]
+        start = np.median(near) if len(near) else np.interp(0.55, x, new)  # not one frame: it may be a short peak
         k = np.clip((x - 0.55) / 0.4, 0, 1)
         k = k * k * (3 - 2 * k)
         new = np.where(x > 0.55, start + (ending - start) * k, new)
