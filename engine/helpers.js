@@ -5,9 +5,10 @@ const g = c.getContext("2d"),
   L = T.lines,
   ln = (i) => L.find((l) => l.id === i),
   anc = (i) => (T.anchors || []).find((a) => a.id === i),
-  A = (i) => {
+  // start of line i, or of one of its parts (0 is the first)
+  A = (i, part = 0) => {
     const l = ln(i);
-    if (l) return l.a;
+    if (l) return l.p ? l.p[part] : l.a;
     const a = anc(i);
     if (!a) throw new Error("Unknown line id " + i);
     const b = ln(a.line);
@@ -314,9 +315,13 @@ function bubble(x, y, w, h, col, k, dir = 1, seed = 1) {
     g.fillStyle = col;
     g.beginPath();
     g.roundRect(-w / 2, -h / 2, w, h, 34);
-    g.moveTo(-26 * dir, h / 2 - 4);
-    g.lineTo(-44 * dir, h / 2 + 46);
-    g.lineTo(30 * dir, h / 2 - 4);
+    // same direction as the rectangle, or the overlap is left unfilled
+    const tail = [
+      [30 * dir, h / 2 - 4],
+      [-44 * dir, h / 2 + 46],
+      [-26 * dir, h / 2 - 4],
+    ];
+    (dir > 0 ? tail : tail.reverse()).forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q)));
     g.fill();
     ns();
   });
@@ -354,4 +359,60 @@ function room(wall, floor) {
   for (let i = 0; i < 8; i++) g.fillRect(i * 160 - 20, -200, 70, 1500);
   cut(-300, 1185, 1700, 34, K.wh, 8, 4, 4);
   cut(-300, 1215, 1700, 1000, floor, 0, 5, 4);
+}
+
+// Spotlight look. Draw the room and the people behind, call dim(), then beam(), then the main character, then edges().
+const DARKROOM = "#16242C";
+function dim(dark = 0.6, blur = 8) {
+  g.save();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (blur > 0.3) {
+    g.filter = `blur(${blur}px)`;
+    g.drawImage(c, 0, 0);
+    g.filter = "none";
+  }
+  g.fillStyle = `rgba(12,10,26,${dark})`;
+  g.fillRect(0, 0, W, H);
+  g.restore();
+}
+function beam(k = 1, x = 540) {
+  if (k <= 0) return;
+  g.save();
+  g.globalCompositeOperation = "screen";
+  g.filter = "blur(26px)";
+  const l = g.createLinearGradient(0, 0, 0, 1700);
+  l.addColorStop(0, `rgba(255,205,120,${0.6 * k})`);
+  l.addColorStop(1, `rgba(255,170,80,${0.08 * k})`);
+  g.fillStyle = l;
+  g.beginPath();
+  g.moveTo(x - 90, -80);
+  g.lineTo(x + 110, -80);
+  g.lineTo(x + 470, 1960);
+  g.lineTo(x - 450, 1960);
+  g.fill();
+  g.restore();
+}
+function edges(k = 1) {
+  if (k <= 0) return;
+  const v = g.createRadialGradient(540, 900, 420, 540, 940, 1250);
+  v.addColorStop(0, "rgba(8,6,20,0)");
+  v.addColorStop(1, `rgba(8,6,20,${0.86 * k})`);
+  g.fillStyle = v;
+  g.fillRect(0, 0, W, H);
+}
+// small rounded sign, such as "1 of 6"
+function pill(s, x, y, k = 1) {
+  at(x, y, k, 0, () => {
+    const w = tw(s, 46) + 80;
+    sh(8);
+    g.fillStyle = K.ink;
+    g.beginPath();
+    g.roundRect(-w / 2, -37, w, 74, 37);
+    g.fill();
+    ns();
+    g.strokeStyle = K.mus;
+    g.lineWidth = 4;
+    g.stroke();
+    txt(s, 0, 2, 46, K.mus);
+  });
 }

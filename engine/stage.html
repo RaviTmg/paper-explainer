@@ -7,6 +7,6 @@
 <canvas id="c" width="1080" height="1920"></canvas>
 <script>
   const EP = new URLSearchParams(location.search).get("ep");
-  for (const src of [`../build/${EP}/timing.js`, "helpers.js", `../episodes/${EP}/scenes.js`, "timeline.js"])
+  for (const src of [`../build/${EP}/timing.js`, "helpers.js", "cast.js", `../episodes/${EP}/scenes.js`, "timeline.js"])
     document.write(`<script src="${src}"><\/script>`);
 </script>

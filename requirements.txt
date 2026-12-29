@@ -2,3 +2,5 @@ kokoro-onnx
 soundfile
 scipy
 numpy
+pyworld==0.3.5
+setuptools<81
