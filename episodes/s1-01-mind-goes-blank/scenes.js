@@ -1,11 +1,22 @@
 // Season 1, episode 1 pictures. S holds one function per scene; A(id)/Z(id) = start/end of a spoken line.
 const WIPES = [K.red, K.mus, K.ink, K.mus, K.ink, K.mus, K.pink, K.mus]; // color of the paper sheet before each scene
-const maya = { id: 2, shirt: K.mus, skin: "#A8623E", bun: 1 };
-const ben = { id: 1, shirt: K.sky, skin: "#D98E63", hair: K.br };
-const lena = { id: 5, shirt: K.wh, skin: "#E8B088", hair: "#5B2A1C", bun: 1 };
-const omar = { id: 7, shirt: "#7C86C6", skin: "#C98A5E" };
+const WALL = "#24524E", FLOOR = "#122E36"; // the friends' room
+const point = { er: [138, -575], hr: [185, -700] }; // an open hand to the side
+const open2 = { ...point, el: [-138, -575], hl: [-185, -700] };
+const lamps = () => {
+  for (const x of [250, 830]) {
+    g.fillStyle = K.ink;
+    g.fillRect(x - 3, -60, 6, 130);
+    poly([[x - 28, 70], [x + 28, 70], [x + 62, 130], [x - 62, 130]], K.mus, 8);
+  }
+};
+// a picture card that gets crumpled into a ball: k 0 card, 1 ball
+const crumple = (k, card) => {
+  if (k < 0.6) at(0, 0, 1 - k * 1.1, k * 0.5, card);
+  if (k > 0.3) CAST.paper(0, 0, lerp(1.5, 1, p(k, 0.3, 0.7)), lerp(0.35, 0, p(k, 0.3, 0.7)));
+};
 
-// Maya's idea: a small paper picture of mountains, centered on the origin
+// his first idea: a small paper picture of mountains, centered on the origin
 function mountains(w, h) {
   cut(-w / 2, -h / 2, w, h, K.sky, 12, 6, 6);
   g.save();
@@ -68,7 +79,7 @@ const say = (words, x, y, w, h, z, k, dir = 1, col = K.wh, ink = K.ink) => {
   bubble(x, y, w, h, col, k, dir, x);
   at(x, y, k, wob(x), () => words.forEach((s, i) => txt(s, 0, (i - (words.length - 1) / 2) * z * 1.08 + 3, z, ink)));
 };
-// her second idea: a beach, same size and style as the mountains
+// his second idea: a beach, same size and style as the mountains
 function beach(w, h) {
   cut(-w / 2, -h / 2, w, h, K.sky, 12, 8, 6);
   g.save();
@@ -94,15 +105,15 @@ const S = [
     const go = A(2) - 0.12,
       z = 1 + 0.03 * t,
       hit = (i) => A(2, 1) - 0.4 + i * 0.35,
-      q = [0, 1, 2].reduce((a, i) => a + (t > hit(i) && t < hit(i) + 0.25 ? Math.sin((t - hit(i)) * 50) * 12 * (1 - (t - hit(i)) / 0.25) : 0), 0);
+      q = [0, 1, 2].reduce((a, i) => a + (t > hit(i) && t < hit(i) + 0.25 ? Math.sin((t - hit(i)) * 50) * 9 * (1 - (t - hit(i)) / 0.25) : 0), 0);
     bg(K.red);
-    rays(540, 900, "rgba(255,255,255,.1)", 16, 1900, t * 0.12);
+    rays(540, 960, "rgba(255,255,255,.1)", 16, 1900, t * 0.12);
     g.save();
     g.translate(540 + q, 900);
     g.scale(z, z);
     g.translate(-540, -900);
-    man(540, 2080, 2.35, { ...maya, mood: t > hit(0) ? -1.1 : -0.3, brow: 1 });
-    at(540, 435 - 900 * ei(p(t, go - 0.1, 0.3)), 1, -0.03 + wob(3), () => {
+    CAST.jake(520, 3480, 3.1, { freeze: 1, look: [0, 0] });
+    at(540, 430 - 900 * ei(p(t, go - 0.1, 0.3)), 1, -0.03 + wob(3), () => {
       cut(-420, -165, 840, 330, K.wh, 26, 4, 10);
       g.setLineDash([26, 20]);
       g.strokeStyle = "#C9BC9E";
@@ -112,129 +123,103 @@ const S = [
       txt("Blank?", 0, 8, 200, K.ink);
       cross(640, 170, p(t, lerp(A(1), Z(1), 0.32), 0.35), 34);
     });
+    // words he could have said; every no crumples one
     [
-      ["Maybe...", 295, 305, -0.05],
-      ["I think...", 735, 325, 0.05],
-      ["What if...", 500, 505, -0.02],
-    ].forEach(([w, x, y, r], i) =>
-      at(x, y, pop(t, go + 0.1 + i * 0.14), r + wob(i + 4), () => {
-        cut(-215, -85, 430, 170, K.wh, 16, i + 3, 7);
-        txt(w, 0, 6, 92, K.ink);
-        at(150, 78, 0.75 * pop(t, hit(i), 0.22), -0.16, () => {
-          cut(-120, -72, 240, 144, K.ink, 14, i + 5, 6);
-          txt("NO", 0, 6, 128, K.wh);
-        });
-      }),
-    );
+      ["Maybe...", 290, 320, -0.05, 175, 640],
+      ["I think...", 790, 340, 0.05, 925, 560],
+      ["What if...", 540, 525, -0.02, 905, 830],
+    ].forEach(([w, x, y, r, bx, by], i) => {
+      const k = p(t, hit(i), 0.28),
+        d = io(p(t, hit(i) + 0.12, 0.4));
+      CAST.paper(lerp(x, bx, d), lerp(y, by, d), lerp(0.76, 0.95, k) * pop(t, go + 0.1 + i * 0.14), 1 - eo(k), 0, r + d * (i ? 1 : -1));
+      if (k < 0.15) at(x, y, pop(t, go + 0.1 + i * 0.14), r, () => txt(w, 0, 5, 92, K.ink));
+    });
     g.restore();
   },
   (t) => {
     // the question, from the start
-    const z = lerp(1.8, 1, io(p(t, A(4) + 0.1, 0.9))),
+    const z = lerp(1.5, 1, io(p(t, A(4) + 0.1, 0.9))),
       ask = pop(t, A(5, 1)),
-      l = eo(p(t, Z(5) - 0.95, 0.35));
-    cam(z, -65 * p(z, 1, 0.8), -30 * p(z, 1, 0.8), () => {
-      room(K.teal, K.dk);
-      if (l > 0) {
-        g.fillStyle = `rgba(255,243,201,${0.3 * l})`;
-        poly([[530, -60], [670, -60], [790, 1400], [410, 1400]], g.fillStyle, 0);
-      }
-      const look = l > 0 ? { hr: [lerp(112, 158, l), lerp(-230, -390, l)], er: [132, -350] } : {};
-      man(168, 1340, 0.92, { ...ben, mood: 0.8, talk: t > A(5, 1) && t < Z(5) - 0.1, ...look });
-      man(365, 1310, 0.88, { ...lena, mood: 0.8, ...look });
-      man(908, 1340, 0.92, { ...omar, flip: 1, mood: 0.8, ...look });
-      man(605, 1360, 0.95, { ...maya, mood: l > 0 ? -0.8 : 0.3, brow: l > 0, slump: 0.3 * l });
+      l = eo(p(t, Z(5) - 0.6, 0.55)),
+      talk = t > A(5, 1) && t < Z(5) - 0.1;
+    cam(z, 120 * (z - 1) * 2, 0, () => {
+      room(WALL, FLOOR);
+      lamps();
+      if (l > 0) poly([[350, -60], [490, -60], [610, 1430], [230, 1430]], `rgba(255,243,201,${0.22 * l})`, 0);
+      const him = (a) => ({ look: [a * (0.4 + 0.6 * l), 0] });
+      CAST.zoe(700, 1370, 0.72, { mood: 0.6, ...him(-1) });
+      CAST.marcus(935, 1385, 0.73, { mood: 0.6, hold: CAST.glass, er: [120, -560], hr: [55, -640], ...him(-1) });
+      CAST.hana(160, 1385, 0.73, { mood: 0.7, talk, ...him(1), ...(t > A(5) - 0.1 ? point : {}) });
+      CAST.jake(425, 1400, 0.74, { mood: 0.4, freeze: l });
     });
-    label("Watch Maya", 540, 400, 120, K.mus, K.ink, pop(t, A(4) + 0.05) * (1 - ei(p(t, A(5, 1) - 0.25, 0.22))), -0.03, 5);
-    say(["Where should", "we go?"], 440, 480, 740, 280, 100, ask, 1);
+    label("Watch Jake", 540, 400, 120, K.mus, K.ink, pop(t, A(4) + 0.05) * (1 - ei(p(t, A(5, 1) - 0.25, 0.22))), -0.03, 5);
+    say(["Where should", "we go?"], 420, 480, 740, 280, 100, ask, 1);
   },
   (t) => {
-    // inside her head: every idea gets a no
+    // inside his head: every idea gets a no, and ends up crumpled on the floor
     const um = A(10, 1),
       cloud = pop(t, A(6) - 0.15) * (1 - ei(p(t, um - 0.3, 0.25)));
     bg("#2A3160");
     rays(540, 560, "rgba(255,255,255,.05)", 16, 1700, t * 0.06);
-    cut(-40, 1230, 1160, 900, "#4A5596", 14, 6, 8);
-    const ideas = [
-      [6, 7, A(6, 1) - A(6), mountains, 205, "Too boring"],
-      [8, 9, 0.1, beach, 875, "Too obvious"],
-    ];
-    const no = (t > A(7) && t < A(8)) || t > A(9);
-    man(540, 1395, 1, {
-      ...maya,
-      mood: no ? -0.8 : 0.9,
-      brow: no,
-      talk: t > um && t < Z(10),
-      slump: 0.3 * p(t, um, 0.4),
-      hl: t > A(7) && t < A(7) + 0.8 ? [-165, -350] : undefined,
-      hr: t > A(9) && t < A(9) + 0.8 ? [165, -350] : undefined,
-    });
-    thought(540, 465, cloud * 1.35, 0, 172, () => {});
-    ideas.forEach(([a, b, d, pic, x, why], i) => {
-      const q = p(t, Z(b) - 0.05, 0.5),
-        f = eo(q),
-        fall = ei(q),
+    cut(-40, 1250, 1160, 900, "#4A5596", 14, 6, 8);
+    const no = (a, b) => p(t, a, 0.3) * (1 - p(t, b, 0.3)),
+      f = Math.max(1 - p(t, A(6, 1) - 0.1, 0.4), no(A(7), A(8)), no(A(9), um - 0.35), 0.55 * p(t, Z(10) - 0.3, 0.4));
+    CAST.jake(540, 1400, 0.76, { hood: 1, freeze: f, mood: t > um ? -0.4 : 0.5, worry: t > um ? 0.8 : 0, look: t > um ? [0.2, 0.6] : [0.3, -1], talk: t > um && t < Z(10) });
+    thought(540, 440, cloud * 1.3, 0, 172, () => {});
+    [
+      [6, 7, A(6, 1) - A(6), mountains, 190, "Too boring"],
+      [8, 9, 0.1, beach, 890, "Too obvious"],
+    ].forEach(([a, b, d, pic, x, why], i) => {
+      const c = p(t, Z(b) - 0.12, 0.3),
+        q = p(t, Z(b) + 0.1, 0.5),
         k = pop(t, A(a) + d);
-      at(lerp(540, x, f), lerp(455, 1235, fall), k * lerp(1, 0.66, f), (i ? 0.16 : -0.16) * f + wob(i + 2), () => {
-        pic(430, 290);
-        cross(330, 200, p(t, A(b) + 0.1, 0.35));
-      });
-      label(why, 540, 668, 96, K.red, K.wh, pop(t, A(b, 1)) * (1 - p(t, Z(b) + 0.1, 0.2)), i ? 0.03 : -0.03, i + 4);
+      at(lerp(540, x, eo(q)), lerp(430, 1345, ei(q)), k, (i ? 2 : -2) * q + wob(i + 2), () =>
+        crumple(c, () => {
+          pic(430, 290);
+          cross(330, 200, p(t, A(b) + 0.1, 0.35));
+        }),
+      );
+      label(why, 540, 625, 92, K.red, K.wh, pop(t, A(b, 1)) * (1 - p(t, Z(b) - 0.05, 0.18)), i ? 0.03 : -0.03, i + 4);
     });
-    say(["Um...", "anything", "is fine"], 540, 480, 600, 400, 108, pop(t, um), 1);
+    say(["Um...", "anything", "is fine"], 540, 465, 600, 390, 106, pop(t, um), 1);
   },
   (t) => {
-    // the surprise: the answers were there
-    const up = eo(p(t, A(12) - 0.1, 0.5));
+    // the surprise: the answers were there. The balls open again
+    const up = eo(p(t, A(12) - 0.1, 0.5)),
+      un = 1 - p(t, A(12) + 0.1, 0.35);
     bg(K.red);
     rays(540, 850, "rgba(255,255,255,.08)", 18, 1700, t * 0.08);
-    cut(-40, 1230, 1160, 900, "#A92E20", 14, 6, 8);
-    man(540, 1390, 1.08, {
-      ...maya,
-      mood: t > A(13) ? -0.7 : up > 0 ? 0.3 : -0.4,
-      brow: 1,
-      hl: up > 0 ? [-165, -340] : undefined,
-      hr: up > 0 ? [165, -340] : undefined,
-      er: up > 0 ? [150, -330] : undefined,
-    });
+    cut(-40, 1250, 1160, 900, "#A92E20", 14, 6, 8);
+    const n = p(t, A(13) + 0.35, 0.4);
+    CAST.jake(540, 1400, 0.76, { hood: 1, freeze: 0.55 * (1 - up), mood: lerp(0.4, -0.6, n), worry: n, look: [lerp(0.6, 0, n), lerp(-1, 0.6, n)], ...(up > 0.5 ? open2 : {}) });
     [
-      [mountains, 205, 285, -1],
-      [beach, 875, 795, 1],
+      [mountains, 190, 285, -1],
+      [beach, 890, 795, 1],
     ].forEach(([pic, x0, x1, d], i) => {
-      at(lerp(x0, x1, up), lerp(1235, 580, up), lerp(0.66, 1, up), d * lerp(0.16, 0.04, up) + wob(i + 2), () => {
-        pic(430, 290);
-        if (up < 1) {
-          g.globalAlpha = 1 - up;
-          cross(330, 200, 1);
-          g.globalAlpha = 1;
-        }
+      at(lerp(x0, x1, up), lerp(1345, 575, up), 1, d * lerp(2, 0.04, up) + wob(i + 2), () => {
+        crumple(un, () => pic(430, 290));
         at(0, 10, pop(t, A(13) + 0.35 + i * 0.45, 0.25), -0.16, () => {
-          cut(-135, -85, 270, 170, K.red, 14, i + 5, 6);
+          cut(-135, -85, 270, 170, K.ink, 14, i + 5, 6);
           txt("NO", 0, 6, 150, K.wh);
         });
       });
     });
-    label("She had answers", 540, 330, 104, K.ink, K.cream, pop(t, A(12) + 0.15), 0.02, 6);
+    label("He had answers", 540, 325, 108, K.ink, K.cream, pop(t, A(12) + 0.15), 0.02, 6);
   },
   (t) => {
-    // she treated a chat like a test; where the idea comes from
+    // he treated a chat like a test; where the idea comes from
     const m = io(p(t, A(17) - 0.35, 0.5)),
-      test = pop(t, A(15) + 0.1);
-    room(K.teal, K.dk);
-    const chat = (a, b) => m > 0.9 && Math.sin(t * 3.2 + a) > b;
-    man(lerp(-200, 175, m), 1340, 0.95, { ...ben, mood: 1, talk: chat(0, 0.1), hr: [150, -300] });
-    man(lerp(1280, 905, m), 1340, 0.95, { ...omar, flip: 1, mood: 1, talk: chat(3.14, 0.1), hr: [150, -300] });
-    man(540, 1385, 1, {
-      ...maya,
-      mood: lerp(-0.8, 1, m),
-      brow: m < 0.5,
-      hl: test > 0 && m < 0.5 ? [-55, -400] : undefined,
-    });
+      test = pop(t, A(15) + 0.1),
+      chat = (a) => m > 0.9 && Math.sin(t * 3.2 + a) > 0.1;
+    room(WALL, FLOOR);
+    CAST.hana(lerp(-200, 190, m), 1385, 0.74, { mood: 1, talk: chat(0), look: [1, 0], ...point });
+    CAST.marcus(lerp(1280, 890, m), 1385, 0.74, { flip: 1, mood: 1, talk: chat(3.14), look: [1, 0], ...point });
+    CAST.jake(540, 1400, 0.76, { hood: 1 - p(t, A(17) - 0.1, 0.5), freeze: 0.9 * test * (1 - m), mood: lerp(-0.3, 1, m), worry: 1 - m, look: [0.2, lerp(-0.6, 0, m)] });
     at(540, 470, pop(t, A(14) + 0.02, 0.3) * (1 - ei(p(t, A(15) - 0.2, 0.2))), -0.05 + wob(3), () => {
       cut(-300, -150, 600, 300, K.ink, 22, 4, 10);
       txt("WHY?", 0, 10, 180, K.cream);
     });
-    at(540, 455 - m * 1000, test * 0.95, -0.03 + wob(4), () => {
+    at(540, 450 - m * 1000, test * 0.95, -0.03 + wob(4), () => {
       cut(-330, -245, 660, 490, K.wh, 22, 4, 9);
       g.fillStyle = K.ink;
       g.fillRect(-326, -241, 652, 130);
@@ -252,15 +237,15 @@ const S = [
       g.setLineDash([]);
       cross(560, 390, p(t, A(16) + 0.45, 0.4), 36);
     });
-    at(540, 345, pop(t, A(17) - 0.05), 0.012 + wob(7), () => {
-      cut(-425, -125, 850, 250, K.wh, 16, 7, 7);
-      txt("An idea from", 0, -78, 54, K.red);
-      txt("Think Faster, Talk Smarter", 0, -6, 60, K.ink);
-      txt("Matt Abrahams", 0, 68, 54, K.teal);
+    at(540, 400, pop(t, A(17) - 0.05), 0.012 + wob(7), () => {
+      cut(-440, -135, 880, 270, K.wh, 16, 7, 7);
+      txt("An idea from", 0, -82, 58, K.red);
+      txt("Think Faster, Talk Smarter", 0, -4, 63, K.ink);
+      txt("Matt Abrahams", 0, 74, 58, K.teal);
     });
   },
   (t) => {
-    // three steps, said to her friends, who react to each one
+    // three steps, said to his friends, who react to each one
     const n = [A(19), A(21), A(23)],
       on = t < n[0] - 0.15 ? 0 : t < n[1] - 0.15 ? 1 : t < n[2] - 0.15 ? 2 : 3,
       out = (i) => (i < 3 ? 1 - ei(p(t, n[i] - 0.25, 0.22)) : 1),
@@ -268,18 +253,14 @@ const S = [
       heard = p(t, A(20) + 0.6, 0.3),
       nice = pop(t, Z(22) - 0.1) * out(2),
       asked = eo(p(t, A(24) + 0.35, 0.35)),
-      up = (a) => (asked > 0 ? { hr: [lerp(112, 135, asked), lerp(-230, -540 + 14 * Math.sin(t * 7 + a), asked)], er: [140, -400] } : {});
+      up = (a) => (asked > 0 ? { er: [lerp(106, 142, asked), lerp(-545, -590, asked)], hr: [lerp(92, 135, asked), lerp(-440, -775 + 14 * Math.sin(t * 7 + a), asked)] } : {}),
+      g1 = on ? eo(p(t, n[0], 0.35)) : 0,
+      w = 12 * Math.sin(t * 6);
     room("#E8CFA0", K.teal);
-    man(490, 1340, 0.85, { ...ben, mood: lerp(0.2, 1, heard), ...up(0) });
-    man(700, 1320, 0.83, { ...lena, mood: lerp(0.2, 1.2, heard), talk: nice > 0.5 && t < Z(22) + 0.5 });
-    man(905, 1345, 0.85, { ...omar, flip: 1, mood: lerp(0.2, 1, heard), ...up(2) });
-    man(235, 1400, 0.92, {
-      ...maya,
-      mood: on ? 0.9 : 0.4,
-      talk: says,
-      hr: on ? [165, -340 + 12 * Math.sin(t * 6)] : undefined,
-      er: on ? [140, -330] : undefined,
-    });
+    CAST.hana(480, 1365, 0.65, { mood: lerp(0, 1, heard), look: [-1, 0], ...up(0) });
+    CAST.zoe(705, 1355, 0.64, { mood: lerp(0, 1.2, heard), look: [-1, 0], talk: nice > 0.5 && t < Z(22) + 0.5 });
+    CAST.marcus(920, 1370, 0.65, { mood: lerp(0, 1, heard), look: [-1, 0], ...up(2) });
+    CAST.jake(210, 1400, 0.68, { mood: on ? 0.9 : 0.3, look: [1, 0], talk: says, er: [lerp(106, 138, g1), lerp(-545, -575, g1)], hr: [lerp(92, 180, g1), lerp(-440, -690 + w, g1)] });
     // step counter
     [1, 2, 3].forEach((i) => {
       const a = on == i;
@@ -290,59 +271,52 @@ const S = [
     });
     label("Plain answer", 540, 520, 124, K.mus, K.ink, pop(t, A(18, 1) + 0.1) * out(0), -0.03, 9);
     ["Say the simple thing", "Give one reason", "Ask them back"].forEach((w, i) => {
-      label(w, 540, 455, i ? 98 : 84, K.ink, K.cream, pop(t, n[i] + 0.3) * out(i + 1), [-0.02, 0.02, -0.02][i], i + 4);
+      label(w, 540, 445, i ? 98 : 84, K.ink, K.cream, pop(t, n[i] + 0.3) * out(i + 1), [-0.02, 0.02, -0.02][i], i + 4);
     });
-    const k = pop(t, A(20) + 0.05) * out(1);
-    bubble(275, 680, 400, 220, K.wh, k, 1, 3);
-    at(275, 680, k, wob(3), () => mountains(330, 170));
-    say(["It's quiet", "there"], 330, 680, 530, 220, 92, pop(t, A(22) + 0.05) * out(2), 1);
-    say(["Nice!"], 745, 688, 270, 130, 84, nice, 1, K.mus);
-    say(["What do", "you think?"], 340, 680, 550, 220, 92, pop(t, A(24) + 0.05), 1);
+    // the crumpled words open up and get said
+    CAST.paper(lerp(210, 350, eo(p(t, A(20) - 0.1, 0.4))), 640, 0.84 * pop(t, A(20) - 0.2, 0.3) * out(1), eo(p(t, A(20) - 0.05, 0.4)), ["Let's go to", "the mountains"]);
+    say(["It's quiet", "there"], 330, 645, 530, 215, 90, pop(t, A(22) + 0.05) * out(2), 1);
+    say(["Nice!"], 765, 665, 270, 130, 84, nice, 1, K.wh);
+    say(["What do", "you think?"], 340, 645, 550, 215, 90, pop(t, A(24) + 0.05), 1);
   },
   (t) => {
     // the same group, a different ending
-    const h = p(t, A(29) + 0.1, 0.4),
+    const h = eo(p(t, A(29) + 0.1, 0.4)),
       off = 1 - ei(p(t, A(27) - 0.2, 0.22)),
-      no = pop(t, A(27) + 0.35) * (1 - ei(p(t, A(29) - 0.15, 0.25)));
+      no = pop(t, A(27) + 0.35) * (1 - ei(p(t, A(29) - 0.15, 0.25))),
+      busy = eo(p(t, A(26) - 0.1, 0.3)) * (1 - p(t, A(27) - 0.1, 0.3)),
+      b2 = Math.max(busy, eo(p(t, A(27) + 0.2, 0.3)) * (1 - p(t, A(29) - 0.15, 0.3)));
     room(K.pink, K.red);
-    if (h > 0) rays(605, 900, `rgba(255,255,255,${0.16 * h})`, 16, 1500, t * 0.1);
-    const turn = (a) => t > A(26) - 0.1 && t < A(27) - 0.1 && Math.sin(t * 3 + a) > 0,
-      wave = (a) => ({ hr: [140, -330 + 22 * Math.sin(t * 5 + a)], er: [140, -320] }),
-      busy = t > A(26) - 0.1 && t < A(27) - 0.1;
-    man(168, 1340, 0.92, { ...ben, mood: 1, talk: turn(0), ...(busy ? wave(0) : {}) });
-    man(365, 1310, 0.88, { ...lena, flip: 1, mood: 1, talk: turn(3), ...(busy ? wave(2) : {}) });
-    man(908, 1340, 0.92, {
-      ...omar,
-      flip: 1,
-      mood: 0.8,
-      talk: turn(1.5) || (no > 0 && t < Z(27)),
-      ...(busy || no > 0 ? wave(1) : {}),
-    });
-    man(605, 1360, 0.95, { ...maya, mood: h > 0 || t > A(28) ? 1.3 : 0.9, ...(h > 0 ? { hr: [120, -560], er: [140, -420] } : {}) });
+    if (h > 0) rays(425, 900, `rgba(255,255,255,${0.16 * h})`, 16, 1500, t * 0.1);
+    const turn = (a) => busy > 0.5 && Math.sin(t * 3 + a) > 0,
+      wave = (a, k) => ({ er: [lerp(106, 138, k), lerp(-545, -575, k)], hr: [lerp(92, 175, k), lerp(-440, -700 + 22 * Math.sin(t * 5 + a), k)] });
+    CAST.zoe(700, 1370, 0.7, { mood: 1, look: [h ? -1 : 1, 0], talk: turn(3) });
+    CAST.hana(160, 1385, 0.71, { mood: 1, look: [1, 0], talk: turn(0), ...wave(0, busy) });
+    CAST.marcus(925, 1385, 0.71, { flip: 1, mood: 0.8, look: [1, 0], talk: turn(1.5) || (no > 0 && t < Z(27)), ...wave(1, b2) });
+    CAST.jake(425, 1400, 0.72, { mood: h > 0 || t > A(28) ? 1.2 : 0.8, look: [no > 0.5 ? 1 : 0.3, 0], er: [lerp(106, 150, h), lerp(-545, -700, h)], hr: [lerp(92, 150, h), lerp(-440, -900, h)] });
     label("Nobody is staring", 540, 340, 100, K.ink, K.cream, pop(t, A(25) + 0.35) * off, -0.02, 4);
     [
-      ["Yes!", 172, 600, 215, 1, K.wh],
-      ["When?", 445, 580, 300, 1, K.mus],
-      ["How far?", 820, 600, 395, -1, K.wh],
+      ["Yes!", 165, 640, 215, 1, K.wh],
+      ["When?", 640, 640, 300, 1, K.sky],
+      ["How far?", 820, 490, 395, -1, K.wh],
     ].forEach(([w, x, y, bw, d, c], i) => say([w], x, y, bw, 135, 80, pop(t, A(26) + 0.05 + i * 0.28) * off, d, c));
-    bubble(790, 595, 420, 290, K.wh, no, -1, 6);
-    at(790, 595, no, wob(6), () => beach(345, 220));
+    bubble(790, 580, 420, 290, K.wh, no, -1, 6);
+    at(790, 580, no, wob(6), () => beach(345, 220));
     label("That's fine", 360, 320, 104, K.mus, K.ink, pop(t, A(28) + 0.05) * (1 - ei(p(t, A(29) - 0.15, 0.25))), -0.03, 8);
-    label("They heard her idea", 540, 320, 90, K.ink, K.cream, pop(t, A(29, 1) + 0.1), -0.02, 7);
-    at(540, 570, pop(t, A(29) + 0.15), 0.02 + wob(5), () => mountains(450, 300));
+    label("They heard his idea", 540, 315, 92, K.ink, K.cream, pop(t, A(29, 1) + 0.1), -0.02, 7);
+    at(540, 545, pop(t, A(29) + 0.15), 0.02 + wob(5), () => mountains(450, 290));
   },
   (t) => {
     // try it, then the end card
     const e = io(p(t, A(32) - 0.45, 0.5));
     bg(K.teal);
     rays(540, 800, "rgba(255,255,255,.08)", 18, 1700, t * 0.08);
-    cut(-40, 1230, 1160, 900, K.dk, 14, 6, 8);
+    cut(-40, 1250, 1160, 900, K.dk, 14, 6, 8);
     if (e < 1) {
-      man(225, 1370, 1.02, { ...maya, mood: 1, hr: [150, -400], er: [140, -340] });
-      at(680, 700, pop(t, A(30) + 0.05), 0.03 + wob(4), () => {
-        cut(-325, -350, 650, 700, K.wh, 22, 4, 9);
+      at(700, 700, pop(t, A(30) + 0.05), 0.03 + wob(4), () => {
+        cut(-315, -350, 630, 700, K.wh, 22, 4, 9);
         g.fillStyle = K.red;
-        g.fillRect(-321, -346, 642, 150);
+        g.fillRect(-311, -346, 622, 150);
         txt("This week", 0, -268, 104, K.wh);
         at(0, -85, pop(t, A(30, 1) - 0.3), 0, () => txt("Say one", 0, 0, 98, K.ink));
         at(0, 20, pop(t, A(30, 1) + 0.05), 0, () => txt("plain answer", 0, 0, 88, K.ink));
@@ -352,19 +326,20 @@ const S = [
           txt("judge it", 0, 44, 78, K.ink);
         });
       });
+      CAST.jake(215, 1400, 0.84, { mood: 1, look: [1, 0], rfront: 1, er: [135, -565], hr: [195, -665] });
     }
     if (e > 0) {
       torn(-20, lerp(2000, -60, e), 1120, 2100, K.red, 5);
       if (e > 0.9) {
         const a = A(32) + 0.1,
-          q = pop(t, A(32, 1) + 0.05),
+          q = A(32, 1),
           tap = Z(32) + 0.15,
           press = t > tap ? 1 - 0.1 * Math.sin(Math.PI * p(t, tap, 0.3)) : 1;
         label("Follow", 540, 325, 150, t > tap + 0.15 ? K.teal : K.mus, t > tap + 0.15 ? K.wh : K.ink, pop(t, a) * press, -0.025, 7);
         label("What You Almost Said", 540, 482, 80, K.ink, K.cream, pop(t, a + 0.2), 0.012, 5);
-        man(540, 1310, 0.78, { ...maya, mood: 1.1, talk: t > A(32) && t < Z(32), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
-        say(["What did you", "almost say?"], 540, 672, 740, 205, 90, q, 1);
-        at(540, 1375, pop(t, a + 0.5), 0, () => txt("Season 1: Stop freezing, 1 of 6", 0, 0, 56, K.cream));
+        CAST.jake(560, 1910, 1.15, { mood: 0.9, look: [0, 0], talk: t > A(32) && t < Z(32), ...point });
+        CAST.paper(540, 690, 1.12 * pop(t, a + 0.1, 0.3), eo(p(t, q - 0.1, 0.45)), ["What did you", "almost say?"]);
+        label("Season 1: Stop freezing, 1 of 6", 540, 1375, 56, K.ink, K.cream, pop(t, a + 0.5), 0, 3);
       }
     }
   },
