@@ -1,0 +1,12 @@
+{
+  "title": "My first episode",
+  "voice": "am_michael",
+  "speed": 0.95,
+  "lang": "en-us",
+  "anchors": [],
+  "lines": [
+    {"scene": 0, "id": 1, "text": "Put your hook here.", "pause": 0.4},
+    {"scene": 1, "id": 2, "text": "Explain one idea in plain words.", "pause": 0.4},
+    {"scene": 2, "id": 3, "text": "What will you try first?", "pause": 1.6}
+  ]
+}

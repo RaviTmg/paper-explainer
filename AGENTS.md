@@ -1,0 +1,36 @@
+# Guide for coding agents
+
+This project makes 60-75 second vertical videos (1080x1920, 30 fps) in a layered paper cut-out style. See README.md for commands.
+
+## Rules
+- Lessons, titles, scripts and characters must be original. Do not retell a book or film or draw an existing character.
+- Show the user the script and wait for approval before drawing.
+- Never place anything at a fixed second. Time it from a spoken line.
+- `scenes.js` must depend only on `t`: no timers, no `Math.random`. Use `rnd(seed)`.
+- Put episode work in `episodes/<name>/`. Change `engine/` only for something every episode needs.
+
+## Files
+- `script.json`: `lines` have `scene` (from 0, in order), `id` (any unique number), `text`, `pause` (seconds of silence after). Optional `anchors` mark a point inside a line: `{"id":-1,"line":-2,"at":0.38}` is 38% through line -2.
+- `scenes.js`: defines `WIPES` (transition colors) and `S` (one function per scene). The number of functions must match the script.
+- `sound.py`: defines `score(m)`. Use `m.groove`, `m.fx(sound, time, volume)`, `m.A(id)`, `m.B(id)` (line start, end) and `m.before(id)` (scene change). Sounds: `thud`, `swish`, `popn`, `pluck`, `noise`.
+
+## Drawing helpers (engine/helpers.js)
+- Timing: `A(id)` line start, `Z(id)` line end, `p(t,start,length)` 0 to 1, `pop(t,start)` pop-in scale. Easing: `eo` out, `ei` in, `io` both.
+- Paper: `cut` rectangle, `torn` torn sheet, `poly`, `blob`, `limb` thick line, `label(text,x,y,size,paper,ink,scale,angle,seed)`.
+- Scenery: `bg`, `room`, `rays`, `door(x,y,w,h,color,open)`, `bubble`, `cam`.
+- `man(x,y,scale,{id,shirt,skin,hair,bun,tie,mood,slump,brow,talk,walk,flip,hl,hr,er})`: x,y is at the feet; mood -1 sad to 1 happy; hl and hr are hand positions.
+- `K` holds the colors. `at(x,y,scale,angle,fn)` moves, scales and rotates a drawing.
+
+## Script
+1. Hook in 3 seconds: talk to "you", open with a loss or tension, big words on the first frame.
+2. One idea per video. Explain a metaphor before using it.
+3. Short everyday sentences. If a line makes a listener ask "why?", answer it.
+4. Follow one character from problem to result. Give 3 steps. End with a question.
+
+## Layout
+- Keep important things inside x 60-1020 and y 220-1480. Phone apps cover the rest.
+- Captions sit at y 1500; keep feet above about y 1400.
+- Signs: 1 to 4 words, 54 px or larger.
+
+## Before you finish
+Save 2 or 3 stills per scene and look at them for covered faces, overlaps and cut-off text. Then build, check frames across the finished video, and ask the user to listen to it.

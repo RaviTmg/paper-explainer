@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf8">
+<style>
+  @font-face { font-family: B; src: url(../node_modules/@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2) }
+  body { margin: 0; background: #000 }
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+  const EP = new URLSearchParams(location.search).get("ep");
+  for (const src of [`../build/${EP}/timing.js`, "helpers.js", `../episodes/${EP}/scenes.js`, "timeline.js"])
+    document.write(`<script src="${src}"><\/script>`);
+</script>
