@@ -10,7 +10,7 @@ This project makes 60-75 second vertical videos (1080x1920, 30 fps) in a layered
 - Put episode work in `episodes/<name>/`. Change `engine/` only for something every episode needs.
 
 ## Files
-- `script.json`: `lines` have `scene` (from 0, in order), `id` (any unique number), `text`, `pause` (seconds of silence after). Optional delivery: `speed`, `pitch` (semitones, or a list such as `[0, 0, 3]` for a glide) and `gain_db`. To pause inside a line, add `parts` split where a speaker would pause, each with its own `text`, `pause`, `speed`, `pitch` and `gain_db`. `A(id, n)` is the start of part n, from 0. Optional `anchors` mark a point inside a line: `{"id":-1,"line":-2,"at":0.38}` is 38% through line -2.
+- `script.json`: `lines` have `scene` (from 0, in order), `id` (any unique number), `text`, `pause` (seconds of silence after). Optional delivery: `speed`, `pitch` (semitones, or a list such as `[0, 0, 3]` for a glide), `gain_db`, `melody` (1 is the voice as it is, 1.6 moves more; also for the whole script) and `ending` (semitones above the middle, so a question rises). To pause inside a line, add `parts` split where a speaker would pause, each with its own `text`, `pause`, `speed`, `pitch` and `gain_db`. `A(id, n)` is the start of part n, from 0. Optional `anchors` mark a point inside a line: `{"id":-1,"line":-2,"at":0.38}` is 38% through line -2.
 - `scenes.js`: defines `WIPES` (transition colors) and `S` (one function per scene). The number of functions must match the script.
 - `sound.py`: defines `score(m)`. Use `m.groove`, `m.fx(sound, time, volume)`, `m.A(id)`, `m.B(id)` (line start, end) and `m.before(id)` (scene change). Sounds: `thud`, `swish`, `popn`, `pluck`, `noise`.
 

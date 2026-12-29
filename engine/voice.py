@@ -1,7 +1,9 @@
 """Reads script.json aloud and records when every line and word starts.
 
 Delivery is set in script.json, on a line or on its "parts", which are spoken one by one:
-speed, pause (seconds of silence after), pitch (semitones, or a list such as [0, 0, 3] for a glide), gain_db.
+speed, pause (seconds of silence after), pitch (semitones, or a list such as [0, 0, 3] for a glide), gain_db,
+melody (1 is the voice as it is, 1.6 moves up and down more; also for the whole script),
+ending (semitones above the middle where the phrase should end, so a question rises).
 """
 
 import json
@@ -12,16 +14,41 @@ import soundfile as sf
 SR = 24000
 
 
-def shift(a, pitch):
-    """Moves the pitch, or glides it through a list of pitches. Higher also means slightly shorter."""
+def bend(f0, pitch=0, melody=1, ending=None):
+    """Redraws a pitch curve (Hz, 0 where there is no voice). Progress runs over the voiced sound only."""
+    on = np.where(f0 > 0)[0]
+    if len(on) < 5:
+        return f0
+    semi = 12 * np.log2(f0[on])
+    mid = np.median(semi)
+    x = (on - on[0]) / max(1, on[-1] - on[0])
+    move = semi - mid
+    new = np.where(move > 0, move * melody, move * (1 + (melody - 1) / 2))  # less downwards, or it growls
+    if ending is not None:  # leave the voice's own fall and glide to this height above the middle
+        start = np.median(new[(x > 0.45) & (x < 0.6)]) if ((x > 0.45) & (x < 0.6)).any() else 0
+        k = np.clip((x - 0.55) / 0.4, 0, 1)
+        k = k * k * (3 - 2 * k)
+        new = np.where(x > 0.55, start + (ending - start) * k, new)
     points = pitch if isinstance(pitch, list) else [pitch, pitch]
-    if not any(points):
+    new = new + np.interp(x, np.linspace(0, 1, len(points)), points)
+    out = np.zeros_like(f0)
+    out[on] = np.clip(2 ** ((mid + new) / 12), 75, 330)
+    return out
+
+
+def shift(a, pitch=0, melody=1, ending=None):
+    """Changes the melody of a clip, and keeps its length and the sound of the voice."""
+    if pitch == 0 and melody == 1 and ending is None:
         return a
-    n, up = len(a), 4
-    fine = np.fft.irfft(np.fft.rfft(a), n * up) * up  # finer samples, so reading between them stays clean
-    pos = np.concatenate([[0], np.cumsum(2 ** (np.interp(np.linspace(0, 1, 2 * n), np.linspace(0, 1, len(points)), points) / 12))])
-    pos = pos[pos < n - 1]
-    return np.interp(pos * up, np.arange(n * up), fine)
+    import pyworld as pw
+
+    a = np.ascontiguousarray(a, dtype=np.float64)
+    f0, t = pw.harvest(a, SR, f0_floor=60, f0_ceil=400)
+    tone, breath = pw.cheaptrick(a, f0, t, SR), pw.d4c(a, f0, t, SR)
+    out = pw.synthesize(bend(f0, pitch, melody, ending), tone, breath, SR)[: len(a)]
+    if ending is not None:  # a voice fades at the end; lift it so the glide is heard
+        out *= 10 ** (np.interp(np.linspace(0, 1, len(out)), [0, 0.5, 0.8, 1], [0, 0, 4, 4]) / 20)
+    return out
 
 
 def word_times(text, start, length):
@@ -37,15 +64,16 @@ def trim(a):
     return a[max(0, loud[0] - 480) : loud[-1] + 1400]
 
 
-def perform(speak, line):
+def perform(speak, line, melody=1):
     """Speaks one line with its delivery. Returns the audio, the start of every part and of every word."""
     parts = line.get("parts") or [line]
     if " ".join(q["text"] for q in parts) != line["text"]:
         raise ValueError(f"The parts of line {line['id']} do not add up to its text")
     out, starts, words, n = [], [], [], 0
     for i, q in enumerate(parts):
-        get = lambda key: q.get(key, line.get(key, 0))
-        clip = shift(trim(speak(q["text"], get("speed"))), get("pitch")) * 10 ** (get("gain_db") / 20)
+        get = lambda key, other=0: q.get(key, line.get(key, other))
+        clip = trim(speak(q["text"], get("speed")))
+        clip = shift(clip, get("pitch"), get("melody", melody), get("ending", None)) * 10 ** (get("gain_db") / 20)
         fade = np.linspace(0, 1, min(len(clip) // 2, 120))
         clip[: len(fade)] *= fade
         clip[len(clip) - len(fade) :] *= fade[::-1]
@@ -71,7 +99,7 @@ def narrate(script, build, models):
     t = 0.1
     out, lines = [np.zeros(int(t * SR))], []
     for l in script["lines"]:
-        a, starts, words = perform(speak, l)
+        a, starts, words = perform(speak, l, script.get("melody", 1))
         gap = np.zeros(int(l["pause"] * SR))
         lines.append(dict(s=l["scene"], id=l["id"], x=l["text"], a=round(t, 3), b=round(t + len(a) / SR, 3)))
         if l.get("parts"):
