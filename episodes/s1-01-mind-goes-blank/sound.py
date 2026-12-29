@@ -8,11 +8,12 @@ from synth import *
 
 def score(m):
     A, B = m.A, m.B
+    blank = A(1, 1) + 0.74 * (B(1) - A(1, 1))
     um = A(10, 1)
     turn = A(17) - 0.2  # her friends were just talking
     m.groove(
         end=B(32) + 0.3,
-        calm=lambda t: A(6) - 0.3 < t < A(12) - 0.3 or A(14) - 0.3 < t < turn,
+        calm=lambda t: blank < t < A(4) - 0.1 or A(6) - 0.3 < t < A(12) - 0.3 or A(14) - 0.3 < t < turn,
         bright=lambda t: t > turn,
     )
 
@@ -26,12 +27,14 @@ def score(m):
         m.fx(whoosh(0.6, lo, hi), m.before(i) - 0.32, 0.12)
     m.fx(whoosh(0.6, 300, 800), A(32) - 0.45, 0.13)
 
-    # 0 not blank: three answers, three times no
-    m.fx(slide(300, 240, 0.3), A(1) + 0.32 * (B(1) - A(1)), 0.06)
-    run((72, 76, 79), A(2), 0.14, 0.05)
-    for i in range(3):
-        m.fx(knock(), A(2, 1) - 0.4 + i * 0.35, 0.2, (-0.3, 0.3, 0)[i])
-    m.fx(thud(0.8), A(2, 1) + 0.3, 0.2)
+    # 0 he tries answers and throws each one away, then nothing
+    step = (A(1, 1) + 0.25 - A(1)) / 3
+    for i, n in enumerate((74, 76, 79)):
+        hit = A(1) + 0.1 + i * step + step * 0.62
+        m.fx(blip(n), hit - step * 0.5 if i else 0.03, 0.09, (-0.2, 0.2)[i % 2])
+        m.fx(knock(0.8), hit, 0.16, (-0.3, 0.3)[i % 2])
+    m.fx(thud(), blank, 0.3)
+    m.fx(mallet(41), blank, 0.15)
     # 1 everyone looks at her
     m.fx(whoosh(0.9, 200, 420), A(4) - 0.1, 0.07)  # the camera moves back
     m.fx(blip(70), A(5, 1), 0.12, -0.3)

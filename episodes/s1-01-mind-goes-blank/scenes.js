@@ -2,7 +2,7 @@
 const WIPES = [K.ink, K.ink, K.ink, K.ink, K.ink, K.mus, K.pink, K.mus]; // color of the paper sheet before each scene
 // strong words in the captions
 const HOT = {};
-"didn't jake. mountains. beach. had great test. plain simple reason. back. nobody heard almost why?".split(" ").forEach((w) => (HOT[w] = K.mus));
+"perfect jake. mountains. beach. had judged. test. plain simple reason. back. nobody heard almost why?".split(" ").forEach((w) => (HOT[w] = K.mus));
 "blank. no no, boring. obvious.".split(" ").forEach((w) => (HOT[w] = "#FF5A40"));
 // dark while Jake is frozen, bright once he relaxes
 const dark = (k = 1) => (bg(DARKROOM), dim(0.55, 0), beam(k));
@@ -107,45 +107,45 @@ function cross(w, h, k, z = 26) {
 }
 const S = [
   (t) => {
-    // hook: it was not blank. There were answers, and each one got a no
-    const go = A(2) - 0.12,
+    // hook: he searches for the perfect answer, throws every one away, and then there is nothing left
+    const a = A(1),
+      step = (A(1, 1) + 0.25 - a) / 3,
+      blank = lerp(A(1, 1), Z(1), 0.74),
+      n = eo(p(t, blank, 0.35)),
+      hit = (i) => a + 0.1 + i * step + step * 0.62,
+      jolt = t > blank && t < blank + 0.3 ? Math.sin((t - blank) * 50) * 10 * (1 - (t - blank) / 0.3) : 0,
       z = 1 + 0.03 * t,
-      hit = (i) => A(2, 1) - 0.4 + i * 0.35,
-      q = [0, 1, 2].reduce((a, i) => a + (t > hit(i) && t < hit(i) + 0.25 ? Math.sin((t - hit(i)) * 50) * 9 * (1 - (t - hit(i)) / 0.25) : 0), 0);
-    dark(1.1);
-    g.save();
-    g.translate(540 + q, 900);
-    g.scale(z, z);
-    g.translate(-540, -900);
-    CAST.jake(520, 3480, 3.1, { freeze: 1, look: [0, 0] });
-    g.restore();
-    edges(0.8);
-    g.save();
-    g.translate(540 + q, 900);
-    g.scale(z, z);
-    g.translate(-540, -900);
-    at(540, 430 - 900 * ei(p(t, go - 0.1, 0.3)), 1, -0.03 + wob(3), () => {
-      cut(-420, -165, 840, 330, K.wh, 26, 4, 10);
-      g.setLineDash([26, 20]);
-      g.strokeStyle = "#C9BC9E";
-      g.lineWidth = 7;
-      g.strokeRect(-385, -130, 770, 260);
-      g.setLineDash([]);
-      txt("Blank?", 0, 8, 200, K.ink);
-      cross(640, 170, p(t, lerp(A(1), Z(1), 0.32), 0.35), 34);
+      zoom = (f) => {
+        g.save();
+        g.translate(540 + jolt, 900);
+        g.scale(z, z);
+        g.translate(-540, -900);
+        f();
+        g.restore();
+      };
+    dark(1.1 - 0.55 * n);
+    zoom(() => CAST.jake(520, 3480, 3.1, { freeze: eo(p(t, blank - 0.3, 0.5)), mood: -0.2, worry: 0.8, look: [Math.sin(t * 3.2), -0.9] }));
+    edges(0.8 + 0.15 * n);
+    zoom(() => {
+      // the answers he tries, one after another
+      ["Maybe...", "I think...", "What if..."].forEach((w, i) => {
+        const k = p(t, hit(i), 0.22),
+          d = io(p(t, hit(i) + 0.08, 0.35)),
+          s = i ? pop(t, hit(i - 1) + 0.12, 0.28) : pop(t, a + 0.02, 0.28);
+        CAST.paper(lerp(540, [140, 940, 150][i], d), lerp(520, [600, 570, 850][i], d) + 1500 * ei(p(t, blank - 0.05, 0.6)), lerp(0.8, 0.95, k) * s, 1 - eo(k), 0, d * (i % 2 ? 1 : -1));
+        if (k < 0.15) at(540, 520, s, 0, () => txt(w, 0, 5, 96, K.ink));
+      });
+      label("Perfect answer?", 540, 315, 98, K.wh, K.ink, 1 - ei(p(t, blank - 0.15, 0.2)), -0.02, 4);
+      at(540, 420, pop(t, blank, 0.25), -0.03 + wob(3), () => {
+        cut(-420, -165, 840, 330, K.wh, 26, 4, 10);
+        g.setLineDash([26, 20]);
+        g.strokeStyle = "#C9BC9E";
+        g.lineWidth = 7;
+        g.strokeRect(-385, -130, 770, 260);
+        g.setLineDash([]);
+        txt("...", 0, -22, 190, K.ink);
+      });
     });
-    // words he could have said; every no crumples one
-    [
-      ["Maybe...", 290, 320, -0.05, 175, 640],
-      ["I think...", 790, 340, 0.05, 925, 560],
-      ["What if...", 540, 525, -0.02, 905, 830],
-    ].forEach(([w, x, y, r, bx, by], i) => {
-      const k = p(t, hit(i), 0.28),
-        d = io(p(t, hit(i) + 0.12, 0.4));
-      CAST.paper(lerp(x, bx, d), lerp(y, by, d), lerp(0.76, 0.95, k) * pop(t, go + 0.1 + i * 0.14), 1 - eo(k), 0, r + d * (i ? 1 : -1));
-      if (k < 0.15) at(x, y, pop(t, go + 0.1 + i * 0.14), r, () => txt(w, 0, 5, 92, K.ink));
-    });
-    g.restore();
   },
   (t) => {
     // the question. The camera moves in, his friends blur, and the light closes in on him
@@ -236,7 +236,7 @@ const S = [
       g.fillStyle = K.ink;
       g.fillRect(-326, -241, 652, 130);
       txt("TEST", 0, -172, 104, K.wh);
-      txt("Great answer:", 0, -35, 84, K.ink);
+      txt("Your answer:", 0, -35, 84, K.ink);
       g.setLineDash([24, 18]);
       g.strokeStyle = "#B8A987";
       g.lineWidth = 8;

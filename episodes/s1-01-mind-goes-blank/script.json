@@ -5,10 +5,9 @@
   "lang": "en-us",
   "melody": 1.6,
   "lines": [
-    {"scene": 0, "id": 1, "text": "Your mind didn't go blank.", "pause": 0.5, "speed": 0.95, "stress": "didn't", "gain_db": 1},
-    {"scene": 0, "id": 2, "text": "You said no to every answer.", "pause": 0.8, "speed": 0.92, "parts": [
-      {"text": "You said no", "pause": 0.2, "stress": "no", "gain_db": 1},
-      {"text": "to every answer.", "pitch": [0.0, -1.8]}
+    {"scene": 0, "id": 1, "text": "Searching for the perfect answer is what makes your mind go blank.", "pause": 0.8, "speed": 0.98, "parts": [
+      {"text": "Searching for the perfect answer", "pause": 0.12, "stress": "perfect", "gain_db": 1},
+      {"text": "is what makes your mind go blank.", "pitch": [0.0, -2.0]}
     ]},
     {"scene": 1, "id": 4, "text": "Watch Jake.", "pause": 0.44, "speed": 0.94, "pitch": 1.5, "gain_db": 1.5},
     {"scene": 1, "id": 5, "text": "His friends ask, where should we go?", "pause": 0.97, "speed": 1.15, "parts": [
@@ -36,7 +35,7 @@
     {"scene": 3, "id": 12, "text": "He had answers.", "pause": 0.57, "speed": 0.83, "pitch": [1.5, 0.0], "gain_db": 2, "stress": "had"},
     {"scene": 3, "id": 13, "text": "He said no to every one.", "pause": 0.84, "speed": 0.89, "pitch": [0.45, -1.8], "gain_db": 0.5, "stress": "no"},
     {"scene": 4, "id": 14, "text": "Why?", "pause": 0.66, "speed": 0.88, "pitch": 0, "gain_db": 2, "ending": 4},
-    {"scene": 4, "id": 15, "text": "He thought he needed a great answer.", "pause": 0.4, "speed": 1.0, "pitch": 0.0, "gain_db": -0.5, "stress": "great"},
+    {"scene": 4, "id": 15, "text": "He thought he was being judged.", "pause": 0.4, "speed": 1.0, "pitch": 0.0, "gain_db": -0.5, "stress": "judged"},
     {"scene": 4, "id": 16, "text": "But this wasn't a test.", "pause": 0.57, "speed": 0.87, "pitch": [1.2, -0.75], "gain_db": 2, "stress": "test"},
     {"scene": 4, "id": 17, "text": "His friends were just talking.", "pause": 1.9, "speed": 0.94, "pitch": [0.45, -0.45], "gain_db": -1},
     {"scene": 5, "id": 18, "text": "So next time, give a plain answer.", "pause": 0.48, "speed": 1.06, "parts": [

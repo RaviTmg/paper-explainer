@@ -2,8 +2,8 @@
 
 # Project status
 
-- Owner: Ravi. The channel is **What You Almost Said** (@whatyoualmostsaid), chosen by Ravi on December 29, 2026. "Second Door" is the old name; do not use it for new work. See the philosophy and vision below. Episode 1 of season 1 uses Ravi's ElevenLabs voice "Alex" (v4), take 2, but he chose to change it to the deeper "Sawyer - Midnight Storyteller" (v4) and will record the full script again. The mp3 files are in `/mnt/project-files/s1-01/`, not in git.
-- Season 1, episode 1, "Why your mind goes blank", is in `episodes/s1-01-mind-goes-blank`. Ravi approved the script (Jake says no to his own ideas; he was called Maya before December 29) and it is checked against chapter 2 of the book. The three steps are our own words, not the author's. Do not post the video until he has watched it.
+- Owner: Ravi. The channel is **What You Almost Said** (@whatyoualmostsaid), chosen by Ravi on December 29, 2026. "Second Door" is the old name; do not use it for new work. See the philosophy and vision below. Episode 1 of season 1 uses Ravi's ElevenLabs voice "Alex" (v4), take 2, but he chose to change it to the deeper "Sawyer - Midnight Storyteller" (v4) and will record the full script again. There is no `voice.json` until then, so a build uses the computer voice. The mp3 files are in `/mnt/project-files/s1-01/`, not in git.
+- Season 1, episode 1, "Why your mind goes blank", is in `episodes/s1-01-mind-goes-blank`. Ravi approved the script (Jake says no to his own ideas; he was called Maya before December 29) and it is checked against chapter 2 of the book. The three steps are our own words, not the author's. The opening he chose on December 29, 2026 is "Searching for the perfect answer is what makes your mind go blank." Do not post the video until he has watched it.
 - "Leverage at work", made before the seasons, is finished in `episodes/01-second-door`. Lesson: have another option before you ask.
 - The full build works on Linux and on Ravi's Mac. The Mac build of "Leverage at work" is complete: 62.7 seconds, 1080x1920, with sound.
 
@@ -38,7 +38,7 @@ This does not change the rule in `AGENTS.md` against retelling a book.
 - Each episode stands alone, with no fake cliffhanger.
 
 ## What Ravi asked for
-- A strong hook. The first version opened too calmly and was rejected.
+- A strong hook. The first version opened too calmly and was rejected. He likes a hook that says the thing people do to succeed is what makes them fail.
 - Very plain English. He rejected a line that skipped a step in the reasoning, and a door metaphor that was used before it was explained.
 - Send the script in chat and wait for approval before drawing.
 - Subtle, varied sound effects through the whole video. No scratchy paper sound at scene changes.
