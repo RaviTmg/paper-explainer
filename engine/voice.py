@@ -154,7 +154,7 @@ def save(out, rate, t, lines, script, build):
 
 def recorded(script, rec, src, build):
     """Uses finished recordings. rec (voice.json) holds the main file name and, for every line id, "at": the start of
-    each part and the end of the line, "gap": silence before the next line (as recorded if missing), "gain_db", and
+    each part and the end of the line, "gap": silence before the next line (as recorded if missing), "gain_db" (a number, or one for each part), and
     "file" if the line is in another recording. Keep an entry for a spoken line that the script no longer uses."""
     rate, audio = 48000, {}
     name = lambda r: r.get("file", rec["file"])
@@ -185,7 +185,14 @@ def recorded(script, rec, src, build):
         if gap < tail + lead:  # shorter than recorded: trim both sides
             tail, lead = tail * gap / (tail + lead), lead * gap / (tail + lead)
         a = audio[name(r)]
-        clip = a[int((starts[0] - head) * rate) : int((end + tail) * rate)] * 10 ** (r.get("gain_db", 0) / 20)
+        clip = a[int((starts[0] - head) * rate) : int((end + tail) * rate)].copy()
+        gain = r.get("gain_db", 0)
+        if isinstance(gain, list):  # one per part, changing in the silence just before the part
+            if len(gain) != len(starts):
+                raise ValueError(f"voice.json needs {len(starts)} values in gain_db for line {l['id']}")
+            points = [w for q in starts[1:] for w in (q - 0.06, q - 0.02)]
+            gain = np.interp(np.arange(len(clip)) / rate + starts[0] - head, points, [g for g in gain for _ in (0, 1)][1:-1])
+        clip *= 10 ** (gain / 20)
         fade = np.linspace(0, 1, min(len(clip) // 2, 480))
         clip[: len(fade)] *= fade
         clip[len(clip) - len(fade) :] *= fade[::-1]
