@@ -44,7 +44,7 @@ Scene numbers start at 0. Set `WORKERS=4` to render more scenes at once on a fas
 
 ## How it works
 
-1. `engine/voice.py` reads each line with the Kokoro text-to-speech model and saves when it starts and ends.
+1. `engine/voice.py` reads each line with the Kokoro text-to-speech model and saves when each line and word starts.
 2. `scenes.js` draws on an HTML canvas. Everything is timed to spoken lines, not fixed seconds: `pop(t, A(5) + 0.75)` means "0.75 seconds after line 5 starts". Change the script and the pictures follow.
 3. `engine/timeline.js` adds paper transitions and captions.
 4. `engine/render.js` films the canvas in headless Chromium at 30 frames per second.
@@ -60,7 +60,7 @@ Scene numbers start at 0. Set `WORKERS=4` to render more scenes at once on a fas
 ## Limits
 
 - The captions use a Latin-alphabet font. Other scripts need another font, and a voice that supports the language.
-- Highlighted caption words are timed by estimate, so they can be slightly early or late.
+- Highlighted caption words follow the voice model's own timing. With an older model file (`models/kokoro.onnx`), or if a line cannot be matched to its sounds, they are estimated and can be slightly early or late. If you set up before this change, run `python make.py setup` again.
 
 ## License
 

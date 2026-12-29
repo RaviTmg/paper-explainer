@@ -8,10 +8,11 @@ L.forEach((l) => {
   const w = l.x.split(" "),
     wt = w.map((x) => x.length + 1.5 + (/[.,]$/.test(x) ? 4 : 0)),
     tot = wt.reduce((a, b) => a + b) - 4;
+  const real = l.w && l.w.length == w.length; // word times from the voice; estimated if missing
   let u = l.a,
     ph = [[]];
   w.forEach((x, i) => {
-    ph[ph.length - 1].push({ x, a: u });
+    ph[ph.length - 1].push({ x, a: real ? l.w[i] : u });
     u += (wt[i] / tot) * (l.b - l.a);
     const n = ph[ph.length - 1].map((q) => q.x).join(" ").length;
     if (i < w.length - 1 && (/[.]$/.test(x) || (/,$/.test(x) && n > 8))) ph.push([]);

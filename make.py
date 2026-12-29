@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MODELS = ROOT / "models"
-URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
+URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"
 sys.path.insert(0, str(ROOT / "engine"))
 
 
@@ -27,7 +27,7 @@ def setup():
     if not os.environ.get("CHROME"):
         run("npx", "playwright", "install", "chromium")
     MODELS.mkdir(exist_ok=True)
-    for src, dst in (("kokoro-v1.0.onnx", "kokoro.onnx"), ("voices-v1.0.bin", "voices.bin")):
+    for src, dst in (("kokoro-v1.0.onnx", "kokoro-timed.onnx"), ("voices-v1.0.bin", "voices.bin")):
         if not (MODELS / dst).exists():
             print("Downloading", src)
             tmp = MODELS / (dst + ".part")
