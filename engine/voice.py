@@ -1,7 +1,7 @@
 """Reads script.json aloud and records when every line and word starts.
 
-Delivery is set in script.json, on a line or on its "parts" (split at a comma or full stop):
-speed (line only), pause (seconds of silence after), pitch (semitones, or [start, end] for a glide), gain_db.
+Delivery is set in script.json, on a line or on its "parts", which are spoken one by one:
+speed, pause (seconds of silence after), pitch (semitones, or [start, end] for a glide), gain_db.
 """
 
 import json
@@ -24,39 +24,6 @@ def shift(a, pitch):
     return np.interp(pos * up, np.arange(n * up), fine)
 
 
-def silences(a, least=0.05):
-    """Quiet stretches inside a clip as (start, end) samples."""
-    hop = SR // 200
-    loud = np.array([np.abs(a[i : i + hop]).max() > 0.02 for i in range(0, len(a), hop)])
-    out, i = [], 0
-    while i < len(loud):
-        j = i
-        while j < len(loud) and not loud[j]:
-            j += 1
-        if j - i >= least * 200 and i > 0 and j < len(loud):
-            out.append((i * hop, j * hop))
-        i = max(j, i + 1)
-    return out
-
-
-def split(a, texts):
-    """Cuts a clip at the silences between its parts. Returns the clips and the natural gap after each."""
-    clips, gaps, start = [], [], 0
-    done, total = 0, sum(len(x) + 3 for x in texts)
-    quiet = silences(a)
-    for k, x in enumerate(texts[:-1]):
-        done += len(x) + 3
-        want = done / total * len(a)
-        left = [q for q in quiet if q[0] > start]
-        if len(left) < len(texts) - 1 - k:
-            raise ValueError(f"No pause was spoken after {x!r}. Split the line only at a comma or full stop.")
-        q = max(left, key=lambda q: (q[1] - q[0]) - 0.35 * abs((q[0] + q[1]) / 2 - want))
-        clips.append(a[start : q[0]])
-        gaps.append((q[1] - q[0]) / SR)
-        start = q[1]
-    return clips + [a[start:]], gaps + [0]
-
-
 def word_times(text, start, length):
     """Estimated start of each word, from its length."""
     w = text.split(" ")
@@ -65,44 +32,51 @@ def word_times(text, start, length):
     return [round(start + sum(size[:i]) / total * length, 3) for i in range(len(w))]
 
 
-def perform(a, line):
-    """Applies the delivery of one line. Returns the audio and the start of every word in it."""
-    parts = line.get("parts") or [{"text": line["text"]}]
+def trim(a):
+    loud = np.where(np.abs(a) > 0.012)[0]
+    return a[max(0, loud[0] - 480) : loud[-1] + 1400]
+
+
+def perform(speak, line):
+    """Speaks one line with its delivery. Returns the audio, the start of every part and of every word."""
+    parts = line.get("parts") or [line]
     if " ".join(q["text"] for q in parts) != line["text"]:
         raise ValueError(f"The parts of line {line['id']} do not add up to its text")
-    clips, gaps = split(a, [q["text"] for q in parts])
-    out, words, n = [], [], 0
-    for i, (q, clip) in enumerate(zip(parts, clips)):
-        clip = shift(clip, q.get("pitch", line.get("pitch", 0)))
-        clip = clip * 10 ** (q.get("gain_db", line.get("gain_db", 0)) / 20)
+    out, starts, words, n = [], [], [], 0
+    for i, q in enumerate(parts):
+        get = lambda key: q.get(key, line.get(key, 0))
+        clip = shift(trim(speak(q["text"], get("speed"))), get("pitch")) * 10 ** (get("gain_db") / 20)
         fade = np.linspace(0, 1, min(len(clip) // 2, 120))
         clip[: len(fade)] *= fade
         clip[len(clip) - len(fade) :] *= fade[::-1]
+        starts.append(n / SR)
         words += word_times(q["text"], n / SR, len(clip) / SR)
         out.append(clip)
         n += len(clip)
         if i < len(parts) - 1:
-            gap = np.zeros(int(q.get("pause", gaps[i]) * SR))
+            gap = np.zeros(int(q.get("pause", 0.2) * SR))
             out.append(gap)
             n += len(gap)
-    return np.concatenate(out), words
+    return np.concatenate(out), starts, words
 
 
 def narrate(script, build, models):
     from kokoro_onnx import Kokoro
 
     k = Kokoro(str(models / "kokoro.onnx"), str(models / "voices.bin"))
+
+    def speak(text, speed):
+        return k.create(text, voice=script["voice"], speed=speed or script["speed"], lang=script["lang"])[0]
+
     t = 0.1
     out, lines = [np.zeros(int(t * SR))], []
     for l in script["lines"]:
-        a, _ = k.create(l["text"], voice=script["voice"], speed=l.get("speed", script["speed"]), lang=script["lang"])
-        loud = np.where(np.abs(a) > 0.012)[0]
-        a = a[max(0, loud[0] - 480) : loud[-1] + 1400]  # trim silence
-        a, words = perform(a, l)
+        a, starts, words = perform(speak, l)
         gap = np.zeros(int(l["pause"] * SR))
         lines.append(dict(s=l["scene"], id=l["id"], x=l["text"], a=round(t, 3), b=round(t + len(a) / SR, 3)))
         if l.get("parts"):
-            lines[-1]["w"] = [round(t + w, 3) for w in words]
+            lines[-1]["p"] = [round(t + x, 3) for x in starts]
+            lines[-1]["w"] = [round(t + x, 3) for x in words]
         out += [a, gap]
         t += (len(a) + len(gap)) / SR
     voice = np.concatenate(out)

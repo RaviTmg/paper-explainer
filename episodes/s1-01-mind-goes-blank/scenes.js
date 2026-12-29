@@ -91,7 +91,7 @@ function cross(w, h, k, z = 26) {
 const S = [
   (t) => {
     // hook: the question, then nothing
-    const b = A(2) + 0.62,
+    const b = Z(2) - 0.75,
       k = t >= b,
       im = p(t, b, 0.4),
       q = im > 0 && im < 1 ? Math.sin(im * 26) * (1 - im) * 22 : 0,
@@ -124,7 +124,7 @@ const S = [
     // look closer: there were ideas in there. Then the question again, from the start
     const full = pop(t, A(3) + 0.1) * (1 - ei(p(t, A(4) - 0.25, 0.25))),
       z = lerp(1.8, 1, io(p(t, A(4) - 0.1, 0.9))),
-      ask = pop(t, A(5) + 0.75),
+      ask = pop(t, A(5, 1)),
       l = eo(p(t, Z(5) - 0.95, 0.35));
     cam(z, -65 * p(z, 1, 0.8), -30 * p(z, 1, 0.8), () => {
       room(K.teal, K.dk);
@@ -133,7 +133,7 @@ const S = [
         poly([[530, -60], [670, -60], [790, 1400], [410, 1400]], g.fillStyle, 0);
       }
       const look = l > 0 ? { hr: [lerp(112, 158, l), lerp(-230, -390, l)], er: [132, -350] } : {};
-      man(168, 1340, 0.92, { ...ben, mood: 0.8, talk: t > A(5) + 0.7 && t < Z(5) - 0.1, ...look });
+      man(168, 1340, 0.92, { ...ben, mood: 0.8, talk: t > A(5, 1) && t < Z(5) - 0.1, ...look });
       man(365, 1310, 0.88, { ...lena, mood: 0.8, ...look });
       man(908, 1340, 0.92, { ...omar, flip: 1, mood: 0.8, ...look });
       man(605, 1360, 0.95, { ...maya, mood: l > 0 ? -0.8 : 0.3, brow: l > 0, slump: 0.3 * l });
@@ -142,18 +142,18 @@ const S = [
       at(-92, -12, 1, -0.07, () => mountains(210, 150));
       at(98, 18, 1, 0.07, () => beach(210, 150));
     });
-    label("Watch Maya", 540, 400, 120, K.mus, K.ink, pop(t, A(4) + 0.05) * (1 - ei(p(t, A(5) + 0.45, 0.22))), -0.03, 5);
+    label("Watch Maya", 540, 400, 120, K.mus, K.ink, pop(t, A(4) + 0.05) * (1 - ei(p(t, A(5, 1) - 0.25, 0.22))), -0.03, 5);
     say(["Where should", "we go?"], 440, 480, 740, 280, 100, ask, 1);
   },
   (t) => {
     // inside her head: every idea gets a no
-    const um = A(10) + 1.05,
+    const um = A(10, 1),
       cloud = pop(t, A(6) - 0.15) * (1 - ei(p(t, um - 0.3, 0.25)));
     bg("#2A3160");
     rays(540, 560, "rgba(255,255,255,.05)", 16, 1700, t * 0.06);
     cut(-40, 1230, 1160, 900, "#4A5596", 14, 6, 8);
     const ideas = [
-      [6, 7, 0.75, mountains, 205, "Too boring"],
+      [6, 7, A(6, 1) - A(6), mountains, 205, "Too boring"],
       [8, 9, 0.1, beach, 875, "Too obvious"],
     ];
     const no = (t > A(7) && t < A(8)) || t > A(9);
@@ -176,7 +176,7 @@ const S = [
         pic(430, 290);
         cross(330, 200, p(t, A(b) + 0.1, 0.35));
       });
-      label(why, 540, 668, 96, K.red, K.wh, pop(t, A(b) + 0.4) * (1 - p(t, Z(b) + 0.1, 0.2)), i ? 0.03 : -0.03, i + 4);
+      label(why, 540, 668, 96, K.red, K.wh, pop(t, A(b, 1)) * (1 - p(t, Z(b) + 0.1, 0.2)), i ? 0.03 : -0.03, i + 4);
     });
     say(["Um...", "anything", "is fine"], 540, 480, 600, 400, 108, pop(t, um), 1);
   },
@@ -282,7 +282,7 @@ const S = [
         txt(i, 0, 5, 88, a || i < on ? K.wh : K.ink);
       });
     });
-    label("Plain answer", 540, 520, 124, K.mus, K.ink, pop(t, A(18) + 1.0) * out(0), -0.03, 9);
+    label("Plain answer", 540, 520, 124, K.mus, K.ink, pop(t, A(18, 1) + 0.1) * out(0), -0.03, 9);
     ["Say the simple thing", "Give one reason", "Ask them back"].forEach((w, i) => {
       label(w, 540, 470, i ? 98 : 84, K.ink, K.cream, pop(t, n[i] + 0.3) * out(i + 1), [-0.02, 0.02, -0.02][i], i + 4);
     });
@@ -321,7 +321,7 @@ const S = [
     bubble(790, 595, 420, 290, K.wh, no, -1, 6);
     at(790, 595, no, wob(6), () => beach(345, 220));
     label("That's fine", 360, 320, 104, K.mus, K.ink, pop(t, A(28) + 0.05) * (1 - ei(p(t, A(29) - 0.15, 0.25))), -0.03, 8);
-    label("They heard her idea", 540, 320, 90, K.ink, K.cream, pop(t, A(29) + 0.75), -0.02, 7);
+    label("They heard her idea", 540, 320, 90, K.ink, K.cream, pop(t, A(29, 1) + 0.1), -0.02, 7);
     at(540, 570, pop(t, A(29) + 0.15), 0.02 + wob(5), () => mountains(450, 300));
   },
   (t) => {
@@ -337,9 +337,9 @@ const S = [
         g.fillStyle = K.red;
         g.fillRect(-321, -346, 642, 150);
         txt("This week", 0, -268, 104, K.wh);
-        at(0, -85, pop(t, A(30) + 1.0), 0, () => txt("Say one", 0, 0, 98, K.ink));
-        at(0, 20, pop(t, A(30) + 1.2), 0, () => txt("plain answer", 0, 0, 88, K.ink));
-        at(0, 195, pop(t, A(30) + 2.1), -0.03, () => {
+        at(0, -85, pop(t, A(30, 1)), 0, () => txt("Say one", 0, 0, 98, K.ink));
+        at(0, 20, pop(t, A(30, 1) + 0.25), 0, () => txt("plain answer", 0, 0, 88, K.ink));
+        at(0, 195, pop(t, A(30, 1) + 1.15), -0.03, () => {
           cut(-285, -95, 570, 190, K.mus, 8, 6, 6);
           txt("before you", 0, -40, 78, K.ink);
           txt("judge it", 0, 44, 78, K.ink);
@@ -350,7 +350,7 @@ const S = [
       torn(-20, lerp(2000, -60, e), 1120, 2100, K.red, 5);
       if (e > 0.9) {
         const a = A(31) + 0.2,
-          q = pop(t, A(32) + 0.95);
+          q = pop(t, A(32, 1) + 0.05);
         label("Find your voice", 540, 330, 112, K.mus, K.ink, pop(t, a), -0.025, 7);
         man(540, 1310, 0.9, { ...maya, mood: 1.1, talk: t > A(31) && t < Z(31), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
         say(["What did you", "almost say?"], 540, 565, 740, 220, 90, q, 1);

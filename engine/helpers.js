@@ -5,9 +5,10 @@ const g = c.getContext("2d"),
   L = T.lines,
   ln = (i) => L.find((l) => l.id === i),
   anc = (i) => (T.anchors || []).find((a) => a.id === i),
-  A = (i) => {
+  // start of line i, or of one of its parts (0 is the first)
+  A = (i, part = 0) => {
     const l = ln(i);
-    if (l) return l.a;
+    if (l) return l.p ? l.p[part] : l.a;
     const a = anc(i);
     if (!a) throw new Error("Unknown line id " + i);
     const b = ln(a.line);

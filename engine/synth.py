@@ -82,9 +82,10 @@ class Mix:
         self.M = np.zeros((self.N, 2))
         self.F = np.zeros((self.N, 2))
 
-    def A(self, i):
+    def A(self, i, part=0):
+        """Start of line i, or of one of its parts (0 is the first)."""
         if i in self.I:
-            return self.I[i]["a"]
+            return self.I[i]["p"][part] if "p" in self.I[i] else self.I[i]["a"]
         a = self.X[i]
         l = self.I[a["line"]]
         return l["a"] + a["at"] * (l["b"] - l["a"])

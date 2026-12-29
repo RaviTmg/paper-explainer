@@ -5,8 +5,8 @@ from synth import *
 
 def score(m):
     A, B = m.A, m.B
-    blank = A(2) + 0.62
-    um = A(10) + 1.05
+    blank = B(2) - 0.75
+    um = A(10, 1)
     turn = A(17) - 0.2  # her friends were just talking
     m.groove(
         end=B(32) + 0.3,
@@ -21,22 +21,22 @@ def score(m):
     for i in (7, 9):
         for j in range(2):
             m.fx(swish(0.2), A(i) + 0.1 + j * 0.17, 0.35)  # cross
-        m.fx(thud(0.8), A(i) + 0.45, 0.45)
+        m.fx(thud(0.8), A(i, 1) + 0.05, 0.45)
         m.fx(swish(0.4), B(i) - 0.1, 0.25)  # thrown away
     m.fx(swish(0.4), A(12) - 0.1, 0.3)
     for i in range(2):
         m.fx(thud(), A(13) + 0.4 + i * 0.45, 0.7)  # NO, NO
         m.fx(swish(0.2), A(16) + 0.45 + i * 0.2, 0.4)
     m.fx(thud(1.2), A(14) + 0.05, 0.7)
-    m.fx(thud(), A(29) + 0.8, 0.55)
+    m.fx(thud(), A(29, 1) + 0.15, 0.55)
     for i in range(3):
         m.fx(popn(), A(18) + 1.1 + i * 0.2, 0.2)
         m.fx(popn(), A(26) + 0.05 + i * 0.28, 0.2)
     for x in (
         A(3) + 0.1,
         A(4) + 0.05,
-        A(5) + 0.75,
-        A(6) + 0.75,
+        A(5, 1),
+        A(6, 1),
         A(8) + 0.1,
         um,
         A(11) + 0.05,
@@ -45,7 +45,7 @@ def score(m):
         A(17),
         A(17) + 0.5,
         A(17) + 1.0,
-        A(18) + 1.0,
+        A(18, 1) + 0.1,
         A(19) + 0.3,
         A(20) + 0.05,
         A(21) + 0.3,
@@ -57,9 +57,9 @@ def score(m):
         A(28) + 0.05,
         A(29) + 0.15,
         A(30) + 0.05,
-        A(30) + 1.0,
-        A(30) + 2.1,
+        A(30, 1),
+        A(30, 1) + 1.15,
         A(31) + 0.2,
-        A(32) + 0.95,
+        A(32, 1) + 0.05,
     ):
         m.fx(popn(), x, 0.22)
