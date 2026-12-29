@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python make.py setup | new NAME | voice EP | stills EP 0.5,12 | build EP | scene EP 3"""
+"""python make.py setup | new NAME | voice EP | stills EP 0.5,12 | check [EP] | build EP | scene EP 3"""
 
 import importlib.util
 import json
@@ -86,6 +86,8 @@ def main():
     elif cmd == "stills" and len(a) == 2:
         run("node", "engine/render.js", a[0], "stills", a[1])
         print("Stills are in build/" + a[0])
+    elif cmd == "check":
+        run("node", "engine/check.js", *a)
     elif cmd == "build" and a:
         voice(a[0])
         sound(a[0])

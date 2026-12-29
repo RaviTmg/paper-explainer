@@ -4,7 +4,7 @@
 
 - Owner: Ravi. The series is **Second Door**: original lessons on leverage, negotiation and influence at work. Voice: `am_michael`, speed 0.95.
 - Episode 1, "Leverage at work", is finished in `episodes/01-second-door`. Lesson: have another option before you ask.
-- The full build has been tested on Linux only. On a Mac, first run setup and build episode 1, and fix anything that fails.
+- The full build works on Linux and on Ravi's Mac. The Mac build of episode 1 is complete: 62.7 seconds, 1080x1920, with sound.
 
 ## What Ravi asked for
 - A strong hook. The first version opened too calmly and was rejected.
