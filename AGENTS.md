@@ -33,4 +33,6 @@ This project makes 60-75 second vertical videos (1080x1920, 30 fps) in a layered
 - Signs: 1 to 4 words, 54 px or larger.
 
 ## Before you finish
+Run `python make.py check EP`. It draws every scene and fails on an error, but it cannot see a bad layout. GitHub runs the same check on every push.
+
 Save 2 or 3 stills per scene and look at them for covered faces, overlaps and cut-off text. Then build, check frames across the finished video, and ask the user to listen to it.

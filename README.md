@@ -37,6 +37,7 @@ python make.py new 02-my-topic
 |---|---|
 | `python make.py voice EP` | Records the narration and its timing |
 | `python make.py stills EP 0.5,12` | Saves still frames so you can check the layout |
+| `python make.py check EP` | Draws every scene and reports errors, without recording the voice. Leave out `EP` to check all episodes |
 | `python make.py build EP` | Makes the whole video |
 | `python make.py scene EP 3` | Redraws scene 3 only, when the script has not changed |
 
