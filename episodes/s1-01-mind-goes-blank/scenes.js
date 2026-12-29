@@ -361,7 +361,7 @@ const S = [
           tap = Z(32) + 0.15,
           press = t > tap ? 1 - 0.1 * Math.sin(Math.PI * p(t, tap, 0.3)) : 1;
         label("Follow", 540, 325, 150, t > tap + 0.15 ? K.teal : K.mus, t > tap + 0.15 ? K.wh : K.ink, pop(t, a) * press, -0.025, 7);
-        label("and find your voice", 540, 482, 80, K.ink, K.cream, pop(t, a + 0.2), 0.012, 5);
+        label("What You Almost Said", 540, 482, 80, K.ink, K.cream, pop(t, a + 0.2), 0.012, 5);
         man(540, 1310, 0.78, { ...maya, mood: 1.1, talk: t > A(32) && t < Z(32), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
         say(["What did you", "almost say?"], 540, 672, 740, 205, 90, q, 1);
         at(540, 1375, pop(t, a + 0.5), 0, () => txt("Season 1: Stop freezing, 1 of 6", 0, 0, 56, K.cream));
