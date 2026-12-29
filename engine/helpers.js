@@ -314,9 +314,13 @@ function bubble(x, y, w, h, col, k, dir = 1, seed = 1) {
     g.fillStyle = col;
     g.beginPath();
     g.roundRect(-w / 2, -h / 2, w, h, 34);
-    g.moveTo(-26 * dir, h / 2 - 4);
-    g.lineTo(-44 * dir, h / 2 + 46);
-    g.lineTo(30 * dir, h / 2 - 4);
+    // same direction as the rectangle, or the overlap is left unfilled
+    const tail = [
+      [30 * dir, h / 2 - 4],
+      [-44 * dir, h / 2 + 46],
+      [-26 * dir, h / 2 - 4],
+    ];
+    (dir > 0 ? tail : tail.reverse()).forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q)));
     g.fill();
     ns();
   });

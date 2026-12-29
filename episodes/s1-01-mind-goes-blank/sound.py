@@ -29,7 +29,7 @@ def score(m):
         m.fx(swish(1.4), A(i) + (0.3 if i == 15 else 1.0), 0.12)  # breath
     for i in range(4):
         m.fx(popn(), A(10) + 0.25 + i * 0.36, 0.2)
-        m.fx(popn(), A(22) + 0.45 + i * 0.22, 0.18)
+        m.fx(popn(), A(22) + 0.3 + i * 0.16, 0.18)
     for i in range(3):
         m.fx(popn(), A(14) + 0.75 + i * 0.2, 0.2)
     for x in (

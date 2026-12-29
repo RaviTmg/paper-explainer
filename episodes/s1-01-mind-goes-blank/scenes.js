@@ -117,7 +117,7 @@ const S = [
       i = pop(t, A(4) + 0.3),
       l = eo(p(t, A(5) + 0.45, 0.35)),
       z = io(p(t, A(5) + 0.3, 1.1));
-    cam(1 + 0.1 * z, -20 * z, 0, () => {
+    cam(1 + 0.04 * z, 0, 0, () => {
       room(K.teal, K.dk);
       if (l > 0) {
         g.fillStyle = `rgba(255,243,201,${0.3 * l})`;
@@ -129,9 +129,9 @@ const S = [
         g.fill();
       }
       const look = l > 0 ? { hr: [lerp(112, 158, l), lerp(-230, -390, l)], er: [132, -350] } : {};
-      man(150, 1340, 0.92, { ...ben, mood: 0.8, talk: t > A(3) && t < Z(3), ...look });
+      man(168, 1340, 0.92, { ...ben, mood: 0.8, talk: t > A(3) && t < Z(3), ...look });
       man(365, 1310, 0.88, { ...lena, mood: 0.8, ...look });
-      man(925, 1340, 0.92, { ...omar, flip: 1, mood: 0.8, ...look });
+      man(908, 1340, 0.92, { ...omar, flip: 1, mood: 0.8, ...look });
       man(605, 1360, 0.95, {
         ...maya,
         mood: l > 0 ? -1 : i > 0 ? 1.2 : 0.4,
@@ -259,7 +259,7 @@ const S = [
       txt("Think Faster, Talk Smarter", 0, -6, 60, K.ink);
       txt("Matt Abrahams", 0, 68, 54, K.teal);
     });
-    say(["What do YOU", "think?"], 735, 600, 600, 215, 84, pop(t, A(13) + 1.1), -1, K.mus);
+    say(["What do YOU", "think?"], 712, 600, 600, 215, 84, pop(t, A(13) + 1.1), -1, K.mus);
   },
   (t) => {
     // three steps
@@ -269,7 +269,7 @@ const S = [
     cut(-40, 1270, 1160, 900, K.teal, 14, 6, 8);
     if (on == 1) breath(540, 1010, t, n[0], eo(p(t, n[0] + 0.1, 0.6)));
     const stop = pop(t, A(-2) + 0.05) * (1 - ei(p(t, A(27) - 0.1, 0.2)));
-    man(540, 1400, 0.9, {
+    man(540, 1400, 0.86, {
       ...maya,
       mood: on ? 0.9 : 0.4,
       talk: (t > A(26) && t < Z(26)) || (t > A(27) && t < Z(27)),
@@ -280,22 +280,22 @@ const S = [
     // step counter
     [1, 2, 3].forEach((i) => {
       const a = on == i;
-      at(540 + (i - 2) * 200, 300, pop(t, A(14) + 0.55 + i * 0.2) * (a ? 1.18 : 0.9), wob(i), () => {
+      at(540 + (i - 2) * 200, 280, pop(t, A(14) + 0.55 + i * 0.2) * (a ? 1.18 : 0.9), wob(i), () => {
         blob(0, 0, 66, 66, a ? K.red : i < on ? K.teal : K.wh, 9);
         txt(i, 0, 5, 88, a || i < on ? K.wh : K.ink);
       });
     });
     ["Take a breath", "Say your point", "Give one reason"].forEach((w, i) => {
       const o = i < 2 ? 1 - ei(p(t, n[i + 1] - 0.25, 0.22)) : 1;
-      label(w, 540, 470, 104, K.ink, K.cream, pop(t, n[i] + 0.3) * o, [-0.02, 0.02, -0.02][i], i + 4);
+      label(w, 540, 480, 98, K.ink, K.cream, pop(t, n[i] + 0.3) * o, [-0.02, 0.02, -0.02][i], i + 4);
     });
     const o1 = 1 - ei(p(t, n[1] - 0.25, 0.22)),
       o2 = 1 - ei(p(t, n[2] - 0.25, 0.22));
-    label("Pausing is fine", 540, 660, 76, K.wh, K.teal, pop(t, A(25) + 0.15) * o1, 0.02, 8);
+    label("Pausing is fine", 540, 670, 76, K.wh, K.teal, pop(t, A(25) + 0.15) * o1, 0.02, 8);
     const k2 = pop(t, A(26) + 0.05) * o2;
-    bubble(540, 675, 420, 240, K.wh, k2, 1, 3);
-    at(540, 675, k2, wob(3), () => mountains(350, 180));
-    say(["We need", "some quiet"], 540, 675, 610, 230, 92, pop(t, A(27) + 0.05), 1);
+    bubble(540, 695, 420, 230, K.wh, k2, 1, 3);
+    at(540, 695, k2, wob(3), () => mountains(350, 180));
+    say(["We need", "some quiet"], 540, 695, 610, 225, 90, pop(t, A(27) + 0.05), 1);
     at(850, 860, stop, 0.06, () => {
       const P = [];
       for (let i = 0; i < 8; i++) P.push([Math.cos((i + 0.5) * 0.7854) * 130, Math.sin((i + 0.5) * 0.7854) * 130]);
@@ -311,14 +311,14 @@ const S = [
       off = 1 - ei(p(t, A(20) - 0.15, 0.25)),
       no = pop(t, A(20) + 0.2) * (1 - ei(p(t, A(21) - 0.1, 0.25))),
       h = p(t, A(21) + 0.1, 0.4);
-    cam(1 + 0.05 * io(h), 0, 0, () => {
+    cam(1 + 0.02 * io(h), 0, 0, () => {
       room(K.pink, K.red);
       if (br > 0) breath(605, 980, t, A(18), br * 0.85);
       if (h > 0) rays(605, 900, `rgba(255,255,255,${0.16 * h})`, 16, 1500, t * 0.1);
       const near = h > 0 ? { hr: [118, -300] } : {};
-      man(150, 1340, 0.92, { ...ben, shirt: K.teal, mood: h > 0 ? 1 : 0.6, ...near });
+      man(168, 1340, 0.92, { ...ben, shirt: K.teal, mood: h > 0 ? 1 : 0.6, ...near });
       man(365, 1310, 0.88, { ...lena, shirt: K.wh, mood: h > 0 ? 1 : 0.6, ...near });
-      man(925, 1340, 0.92, {
+      man(908, 1340, 0.92, {
         ...omar,
         flip: 1,
         mood: h > 0 ? 0.7 : no > 0 ? -0.5 : 0.6,
@@ -346,7 +346,7 @@ const S = [
       txt("Quiet", 0, -50, 130, K.teal);
       txt("1 reason", 0, 130, 78, K.ink);
     });
-    say(["I like", "beaches"], 765, 520, 520, 260, 100, no, -1, K.mus);
+    say(["I like", "beaches"], 745, 520, 520, 260, 100, no, -1, K.mus);
     label("They heard her", 540, 400, 112, K.ink, K.cream, pop(t, A(21) + 0.75), -0.03, 7);
   },
   (t) => {
@@ -364,7 +364,7 @@ const S = [
         txt("This week", 0, -318, 104, K.wh);
         ["Breathe", "One point", "One reason", "Stop"].forEach((w, i) => {
           const y = -165 + i * 148,
-            k = p(t, A(22) + 0.45 + i * 0.22, 0.25);
+            k = p(t, A(22) + 0.3 + i * 0.16, 0.2);
           cut(-285, y - 36, 72, 72, K.cream, 5, i + 3, 4);
           txt(w, -180, y + 3, 84, K.ink, "left");
           if (k > 0) {
@@ -380,8 +380,8 @@ const S = [
         const a = A(23) + 0.2,
           q = pop(t, A(24) + 0.45);
         label("Find your voice", 540, 330, 112, K.mus, K.ink, pop(t, a), -0.025, 7);
-        man(540, 1290, 1, { ...maya, mood: 1.1, talk: t > A(23) && t < Z(23), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
-        say(["When did you", "stay quiet?"], 540, 560, 740, 240, 94, q, 1);
+        man(540, 1310, 0.9, { ...maya, mood: 1.1, talk: t > A(23) && t < Z(23), hr: [140, -400 + 12 * Math.sin(t * 5)], er: [140, -340] });
+        say(["When did you", "stay quiet?"], 540, 545, 740, 220, 90, q, 1);
         at(540, 1375, pop(t, a + 0.5), 0, () => txt("Season 1: Stop freezing, 1 of 6", 0, 0, 56, K.cream));
       }
     }
