@@ -36,6 +36,7 @@ This does not change the rule in `AGENTS.md` against retelling a book.
 - A strong hook. The first version opened too calmly and was rejected.
 - Very plain English. He rejected a line that skipped a step in the reasoning, and a door metaphor that was used before it was explained.
 - Send the script in chat and wait for approval before drawing.
+- No pull request for every script. Scripts go in chat only. Do not open a new pull request for each episode.
 
 ## Seasons (approved by Ravi, December 29, 2026)
 One book and six episodes each:
