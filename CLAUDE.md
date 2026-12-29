@@ -3,9 +3,14 @@
 # Project status
 
 - Owner: Ravi. The series is **Second Door**: see the philosophy and vision below. Voice: `am_michael`, speed 0.95.
-- Season 1, episode 1, "Why your mind goes blank", is drawn in `episodes/s1-01-mind-goes-blank`. Still to do: check the borrowed idea in the book, build with the real voice, and have Ravi listen.
+- Season 1, episode 1, "Why your mind goes blank", is in `episodes/s1-01-mind-goes-blank`. A first version is built (64.9 seconds). Ravi then asked for a rewritten script, so do not post or redraw it until he approves the new one.
 - "Leverage at work", made before the seasons, is finished in `episodes/01-second-door`. Lesson: have another option before you ask.
 - The full build works on Linux and on Ravi's Mac. The Mac build of "Leverage at work" is complete: 62.7 seconds, 1080x1920, with sound.
+
+## Read first in every thread
+- The plan: https://claude.ai/artifact/Q6e24KBELCSha81xeY35yo (tabs: Philosophy, Seasons). Read it with the Claude Docs tools.
+- Season 1 source from Ravi: `/mnt/project-files/books/think-faster-talk-smarter-summary.pdf`, with the same text in `.txt` beside it. It is a 142-page summary by Bookey, not the book by Matt Abrahams. Use it to find and check ideas, never copy its wording, and do not say an idea was checked in the book itself. Do not commit it to git.
+- Chapters for season 1: episode 1 uses chapter 2, episode 2 chapter 1, episode 3 chapter 5, episode 4 chapters 3 and 10, episode 5 chapter 4, episode 6 chapter 6.
 
 ## Philosophy and vision (agreed with Ravi, December 29, 2026)
 **Promise:** Follow, and find your voice in the conversations that matter.
@@ -29,7 +34,7 @@ This does not change the rule in `AGENTS.md` against retelling a book.
 - One book per season. Borrow one idea per episode and at most six from the book, so a season never becomes a summary of it.
 - Show "An idea from" with the title and author on screen.
 - Use our own story, words and example. No quotes, chapter order or cover art.
-- Check the idea in the book itself before writing the script.
+- Check the idea in the source for that season before writing the script, and in the book itself if Ravi can get it.
 - Each episode stands alone, with no fake cliffhanger.
 
 ## What Ravi asked for
